@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbital Hatch R3 installation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: en rolig, præcis montagevejledning til fagfolk
+   IDEA en IKEA-montagebog, men levende: ét trin pr. side, stregtegning der samler sig selv
+   PICTURE stor animeret isometrisk stregtegning af hvert trin, kan afspilles igen
+   COLOUR hvidt papir, sort blæk, signalorange til det der bevæger sig, blåt til vand
+   TYPE Archivo 800 til trinnumre og titler + Inter til tekst
+   LAYOUT laptop: tegning til venstre (sticky), tekst til højre; telefon: tegning, tekst, fast bundnavigation */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--paper:light-dark(#f6f5f2,#1a1d21);--ink:light-dark(#15171a,#e9eaeb);--mut:light-dark(#5b6067,#a4a9b0);--rule:light-dark(#e3e1dc,#2c3036);
+--acc:light-dark(#ec4b12,#ff7444);--acct:light-dark(#fff0e9,#3a2116);--accl:light-dark(#ffd8c7,#6a3320);
+--wat:light-dark(#1d72d8,#5aa2ff);--watl:light-dark(#dcebff,#16314f);--ok:light-dark(#178a4a,#3cc47a);--okt:light-dark(#e6f6ec,#15301f);--no:light-dark(#cf2f20,#ff6b5b);--not:light-dark(#fdeceb,#3a1a17);
+--s1:light-dark(#ffffff,#30343a);--s2:light-dark(#ecebe7,#272a2f);--s3:light-dark(#d6d3cd,#1f2226);
+--w1:light-dark(#fbf3e4,#3d3730);--w2:light-dark(#efe0c4,#342f29);--w3:light-dark(#dcc6a0,#2b2723);
+--m1:light-dark(#f5f7f9,#3b4047);--m2:light-dark(#e1e5ea,#31363c);--m3:light-dark(#c3cad2,#282c31);
+--b1:light-dark(#f3f3f1,#34373c);--b2:light-dark(#e4e4e1,#2d3034);--b3:light-dark(#cfcfcb,#25282c);
+--c1:light-dark(#efeeea,#2c2f33);--c2:light-dark(#dddbd5,#25282c);--c3:light-dark(#c8c5be,#1e2124)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px max(12px,env(safe-area-inset-left,0px)) 8px max(12px,env(safe-area-inset-right,0px));background:var(--bg);border-bottom:1px solid var(--rule)}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 10px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);cursor:pointer}
+.ib:hover{border-color:var(--ink)}.ib svg{width:20px;height:20px}
+.hd{flex:1;line-height:1.2}.ht{font:700 15px/1.2 Archivo,Inter,sans-serif}.hs{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.prog{position:sticky;top:61px;z-index:19;display:flex;gap:3px;height:6px;padding:0 max(12px,env(safe-area-inset-left,0px));background:var(--bg)}
+.prog i{flex:var(--n) 1 0;background:var(--rule);border-radius:3px;position:relative;overflow:hidden}
+.prog i b{position:absolute;inset:0;width:var(--f);background:var(--acc);border-radius:3px;transition:width .3s}
+main{padding:14px max(16px,env(safe-area-inset-left,0px)) 110px max(16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+.step{display:grid;gap:18px}
+@media(min-width:900px){.step{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:start}.figw{position:sticky;top:84px}}
+.figw{background:var(--paper);border-radius:14px;padding:8px}
+.fig{position:relative;aspect-ratio:4/3;width:100%}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.rp{position:absolute;right:10px;bottom:10px;height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--rule);background:var(--bg);font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.rp svg{width:16px;height:16px}
+.meta{font-size:14px;color:var(--mut);margin:2px 0 6px}
+h1{display:flex;gap:14px;align-items:flex-start;margin:0 0 10px;font:800 clamp(26px,3.6vw,38px)/1.08 Archivo,Inter,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+h1 .sn{flex:none;display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;padding:0 .2em;border-radius:12px;background:var(--ink);color:var(--bg);font-variant-numeric:tabular-nums}
+.do{font-size:17px;margin:0 0 14px;max-width:62ch}
+.blk{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.blk h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:700 15px/1.3 Inter,sans-serif}
+.blk h3 svg{width:18px;height:18px;flex:none}
+.blk ul{margin:0;padding-left:20px}.blk li{margin:3px 0}
+.meas dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.meas dt{color:var(--mut);font-size:15px}.meas dd{margin:0;font-weight:600;font-size:15px}
+.parts .row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid var(--rule);font-size:15px}.parts .row:first-of-type{border-top:0}
+.parts .rsk{color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tip{background:var(--paper);border-color:transparent}
+.warn{background:var(--not);border-color:transparent}.warn h3{color:var(--no)}
+.se{background:var(--watl);border-color:transparent}.se summary{cursor:pointer;font-weight:700;font-size:15px;min-height:28px;display:flex;align-items:center;gap:8px}.se summary svg{width:18px;height:18px}
+.cl{border-style:dashed}.cl h3{color:var(--mut)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;font-size:15px}
+.chk input,.kit input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--ok)}
+.kit h4{margin:12px 0 4px;font:700 14px/1.3 Inter,sans-serif;color:var(--mut)}
+.kit label{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--rule);cursor:pointer;font-size:15px}
+.kit label span{flex:1}.kit label em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.opts{display:grid;gap:10px;margin:0 0 14px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid var(--rule);border-radius:12px;font-size:15px}
+.opt small{display:block;color:var(--mut);font-size:13px}
+.sw{position:relative;flex:none;width:52px;height:30px}.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:15px;background:var(--rule);transition:background .2s;pointer-events:none}.sw i:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--bg);box-shadow:0 1px 2px #0004;transition:transform .2s}
+.sw input:checked+i{background:var(--acc)}.sw input:checked+i:after{transform:translateX(22px)}.sw input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;flex:none}
+.seg button{min-height:40px;padding:0 12px;border:0;background:transparent;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.legend{list-style:none;padding:0;margin:0 0 14px}.legend li{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15px}
+.legend b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;white-space:nowrap;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:700;cursor:pointer;margin:4px 0 14px}.go svg{width:18px;height:18px}
+.symtab{width:100%;border-collapse:collapse;font-size:15px}.symtab td{padding:5px 0;border-top:1px solid var(--rule)}.symtab td:first-child{font-weight:600;width:42%}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-right,0px));background:var(--bg);border-top:1px solid var(--rule)}
+.bnav button{min-height:48px;border-radius:12px;border:1px solid var(--rule);background:var(--bg);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px}
+.bnav button svg{width:18px;height:18px}
+.bnav #next{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bnav #doneBtn[aria-pressed=true]{background:var(--okt);border-color:var(--ok);color:var(--ok)}
+.bnav button:disabled{opacity:.35;cursor:default}
+@media(min-width:900px){.bnav{left:50%;right:auto;transform:translateX(-50%);width:min(760px,100%);bottom:12px;border:1px solid var(--rule);border-radius:16px;padding-bottom:10px;box-shadow:0 6px 20px #0002}}
+button:focus-visible,.tap:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.drawer{position:fixed;inset:0;z-index:40;background:#0006;display:flex}
+.drawer[hidden]{display:none}
+.dpanel{width:min(420px,92vw);height:100%;overflow:auto;background:var(--bg);padding:12px 14px 40px;box-shadow:4px 0 24px #0003}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;position:sticky;top:-12px;background:var(--bg);padding:8px 0}
+.dhead b{font:800 20px/1.2 Archivo,Inter,sans-serif}
+.dph{margin:14px 0 4px;font:700 14px/1.3 Inter,sans-serif;color:var(--mut);display:flex;justify-content:space-between}
+.dli{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 8px;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;font-size:15px}
+.dli:hover{background:var(--paper)}.dli[aria-current=true]{background:var(--acct);font-weight:700}
+.dli .n{flex:none;width:28px;font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px}
+.dli .ck{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--rule);display:grid;place-items:center}
+.dli .ck.on{background:var(--ok);border-color:var(--ok)}.dli .ck svg{width:12px;height:12px;stroke:#fff}
+a{color:var(--wat)}
+/* ---------- SVG ---------- */
+svg text{font-family:Inter,system-ui,sans-serif}
+.t,.tl,.td,.tsm,.tlab{fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.t{font-size:14px}.tl{font-size:14px;font-weight:600}.td{font-size:13.5px;font-weight:700}.tsm{font-size:12.5px;font-weight:600}.tlab{font-size:15px;font-weight:700;stroke:none}
+.ln{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lnb{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.lno{fill:none;stroke:var(--ink);stroke-width:1.8}
+.thin{fill:none;stroke:var(--ink);stroke-width:.8;opacity:.7}
+.dl{fill:none;stroke:var(--mut);stroke-width:1;stroke-dasharray:3 3}
+.dm{fill:none;stroke:var(--ink);stroke-width:1.3}
+.cl{fill:none;stroke:var(--mut);stroke-width:1;stroke-dasharray:10 3 2 3}
+.lead{fill:none;stroke:var(--ink);stroke-width:1}
+.grid{fill:none;stroke:var(--rule);stroke-width:.8}
+.bx polygon{stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round}
+.bx .f1{fill:var(--s1)}.bx .f2{fill:var(--s2)}.bx .f3{fill:var(--s3)}
+.wood .f1{fill:var(--w1)}.wood .f2{fill:var(--w2)}.wood .f3{fill:var(--w3)}
+.mtl .f1{fill:var(--m1)}.mtl .f2{fill:var(--m2)}.mtl .f3{fill:var(--m3)}
+.brd .f1{fill:var(--b1)}.brd .f2{fill:var(--b2)}.brd .f3{fill:var(--b3)}
+.cnc .f1{fill:var(--c1)}.cnc .f2{fill:var(--c2)}.cnc .f3{fill:var(--c3)}
+.acc .f1{fill:var(--acct)}.acc .f2{fill:var(--accl)}.acc .f3{fill:var(--acc)}
+.flr{fill:var(--c1);stroke:var(--ink);stroke-width:1}
+.wal{fill:var(--b1);stroke:var(--ink);stroke-width:1.1}.wal2{fill:var(--b2);stroke:var(--ink);stroke-width:1.1}
+.door{fill:var(--m1);stroke:var(--ink);stroke-width:1.2}.dkf{fill:var(--m3);stroke:var(--ink);stroke-width:1.1}
+.mtlt{fill:var(--m1);stroke:var(--ink);stroke-width:1.1}.mtlin{fill:var(--m3);stroke:var(--ink);stroke-width:.9}.mtlu{fill:var(--m2);stroke:var(--ink);stroke-width:1.1}
+.cov{fill:var(--acc);fill-opacity:.85;stroke:var(--ink);stroke-width:1}
+.ghost{fill:var(--acct);stroke:var(--acc);stroke-width:1.4;stroke-dasharray:5 4}
+.ghostl{fill:none;stroke:var(--acc);stroke-width:1.4;stroke-dasharray:5 4}
+.ghostf{fill:none;stroke:var(--mut);stroke-dasharray:3 3}
+.hole{fill:var(--ink);fill-opacity:.85;stroke:var(--ink)}
+.xline{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:7 4}
+.xm{fill:var(--ink)}.xmt{fill:var(--bg);font-size:12px;font-weight:800}
+.nb{fill:var(--ink)}.nbt{fill:var(--bg);font-size:12px;font-weight:800}
+.bbg{fill:var(--bg)}.bub{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:4 3}
+.okc{fill:var(--ok)}.noc{fill:var(--no)}.bm{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ar{fill:var(--acc)}
+.po{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.pi,.pim{fill:none;stroke:var(--m2);stroke-linecap:round;stroke-linejoin:round}
+.pim2{fill:var(--m2);stroke:var(--ink);stroke-width:1.2}
+.pipeC{fill:none;stroke:var(--mut);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.pipeT{fill:none;stroke:var(--mut);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.cor,.corT{fill:none;stroke:var(--acc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.cor2{fill:none;stroke:var(--m1);stroke-dasharray:2 2;stroke-linecap:butt}
+.cor3{fill:var(--m1);stroke:var(--ink);stroke-width:1.1;stroke-dasharray:3 1}
+.pex{fill:var(--s1);stroke:var(--ink);stroke-width:1.3}.pexc{fill:var(--s1);stroke:var(--ink);stroke-width:1.4}
+.cable,.cablek{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}.cablef{fill:var(--ink)}
+.hose{fill:none;stroke:var(--mut);stroke-width:2.2}
+.headc,.dial{fill:var(--m2);stroke:var(--ink);stroke-width:1.2}
+.dialf{fill:var(--m2);stroke:var(--ink);stroke-width:1.6}
+.mtlf{fill:var(--m1);stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round}
+.mtll{fill:none;stroke:var(--ink);stroke-width:1.3}
+.woodf{fill:var(--w2);stroke:var(--ink);stroke-width:1.1}
+.brdf{fill:var(--b1);stroke:var(--ink);stroke-width:1.1}
+.tilef{fill:var(--s1);stroke:var(--ink);stroke-width:1}
+.tilew{fill:var(--s1);stroke:var(--ink);stroke-width:1}
+.hatch{fill:var(--c2);stroke:none}
+.scr,.scrf{fill:var(--c1);stroke:var(--ink);stroke-width:1}
+.cnc2{fill:var(--c2);stroke:var(--ink)}
+.acf{fill:var(--acc);stroke:var(--ink);stroke-width:1}
+.acc2{fill:var(--accl);stroke:var(--ink);stroke-width:1.1}
+.inkf{fill:var(--ink)}
+.tool{fill:var(--ink);stroke:var(--ink)}
+.tooll{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.wipe{fill:var(--watl);stroke:var(--ink);stroke-width:1.1}
+.plug{fill:var(--ink)}
+.wbf{fill:var(--m1);stroke:var(--ink);stroke-width:1.3}
+.wb1{fill:var(--m2);stroke:var(--ink)}.wb2{fill:var(--m3);stroke:var(--ink)}.wb3{fill:var(--m1);stroke:var(--ink)}
+.hof{fill:var(--m3);stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 2}
+.hon{fill:var(--acc);stroke:var(--ink);stroke-width:1.4}
+.knock{fill:var(--m1);stroke:var(--ink);stroke-width:1.2}
+.grom{fill:var(--s3);stroke:var(--ink);stroke-width:1.1}
+.oring{fill:var(--acc);stroke:var(--ink)}
+.band{fill:var(--acct);stroke:var(--acc);stroke-dasharray:4 3}
+.memf{fill:var(--accl);fill-opacity:.9;stroke:var(--acc);stroke-width:1.2;fill-rule:evenodd}
+.memc{fill:var(--accl);stroke:var(--acc);stroke-width:1.4}
+.liq{fill:var(--acc);fill-opacity:.35;stroke:none}
+.glueb{fill:none;stroke:var(--acc);stroke-width:8;stroke-linejoin:round;stroke-opacity:.8}
+.trimc,.trimc0{fill:none;stroke:var(--acc);stroke-width:4}.trimf{fill:var(--accl);stroke:var(--ink)}
+.sil{fill:none;stroke:var(--wat);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.grt{fill:var(--m3);stroke:var(--ink)}
+.hcut{fill:none;stroke:var(--acc);stroke-width:2.4}
+.cutc{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:4 3}
+.cutl{fill:none;stroke:var(--acc);stroke-width:1.6;stroke-dasharray:5 3}
+.cu{stroke:#c77a2e;stroke-width:3;stroke-linecap:round}.cu2{stroke:#9c5a1c;stroke-width:3;stroke-linecap:round}
+.gl{fill:var(--c3)}
+.glass{stroke:var(--wat);stroke-width:2;opacity:.7}
+.heat{fill:none;stroke:var(--no);stroke-width:2.4}
+.drop,.dropf{fill:var(--wat)}
+.warnc{fill:#ffd23f;stroke:var(--ink)}
+.symbox{fill:none;stroke:var(--ink);stroke-dasharray:3 2}.symd{fill:var(--s1);stroke:var(--ink)}
+.symi{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}.symi2{fill:var(--ink)}
+.sh{fill:#f2662a;stroke:var(--ink)}.sc{fill:#8fb1e2;stroke:var(--ink)}.sp{fill:#ffbd2e;stroke:var(--ink)}.sd{fill:#d9d9d9;stroke:var(--ink)}
+.sh+.sc+.lno{stroke-width:1.2}
+.btc{fill:#2f7de1;stroke:var(--ink)}.bti{fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
+.selc{fill:var(--acct);stroke:var(--acc);stroke-width:2}
+.clamp{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round}.clamp2{fill:none;stroke:var(--acc);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.ringc{fill:none;stroke:var(--acc);stroke-width:2}.ringd{fill:none;stroke:var(--acc);stroke-width:1.2;opacity:.5}
+.bar{fill:var(--acc)}.barw{fill:var(--wat)}
+.bag{fill:var(--s1);stroke:var(--ink);stroke-width:1.2}
+.wf{fill:none;stroke:var(--wat);stroke-width:3;stroke-linecap:round;stroke-dasharray:6 9;animation:flow 1s linear infinite;animation-delay:var(--d)}
+.tap{cursor:pointer}.tap:hover .hof{fill:var(--accl)}
+/* ---------- bevægelse ---------- */
+.an{animation:slide .85s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+@keyframes slide{0%{transform:translate(var(--tx),var(--ty));opacity:0}25%{opacity:1}100%{transform:none}}
+.fd{animation:fade .5s ease-out both;animation-delay:var(--d)}
+@keyframes fade{from{opacity:0}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d)}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1s ease-out both;animation-delay:var(--d)}
+@keyframes draw{from{stroke-dashoffset:1}}
+.nudge{animation:nudge 1.4s ease-in-out 1.2s infinite}
+@keyframes nudge{50%{transform:translate(var(--nx),var(--ny))}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(.6);opacity:.95}to{transform:scale(1.7);opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-15}}
+.grow{transform-box:fill-box;transform-origin:left center;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+@keyframes grow{from{transform:scaleX(0)}}
+.roll{animation:roll 3s ease-in 1s infinite;transform:translate(40px,190px);opacity:0}
+@keyframes roll{0%{transform:translate(40px,190px);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translate(326px,205px);opacity:0}}
+.roll2{animation:roll2 3s ease-in 1s infinite;transform:translate(30px,172px);opacity:0}
+@keyframes roll2{0%{transform:translate(30px,172px);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translate(316px,202px);opacity:0}}
+.pmove{transform:translate(var(--x2),var(--y2));animation:pmove 1.1s ease-in-out .4s both}
+@keyframes pmove{from{transform:translate(var(--x1),var(--y1))}}
+.swing{transform-box:view-box;transform:scaleX(.18);animation:swing 1.1s ease-in-out 1.6s both}
+@keyframes swing{from{transform:scaleX(1)}}
+.hookm{opacity:0;animation:hookm 2.6s ease-in-out both}
+@keyframes hookm{0%{transform:translate(380px,88px);opacity:0}15%{opacity:1}40%{transform:translate(276px,88px)}55%{transform:translate(276px,88px)}70%{transform:translate(300px,88px);opacity:1}100%{transform:translate(300px,88px);opacity:0}}
+.kout{transform:translate(var(--tx),calc(var(--ty) + 70px));opacity:0;animation:kout 1.2s ease-in .3s both}
+@keyframes kout{0%,30%{transform:translate(var(--tx),var(--ty));opacity:1}}
+.fall{transform:translate(14px,90px) rotate(18deg);opacity:0;animation:fall 1.4s ease-in .9s both}
+@keyframes fall{0%,35%{transform:none;opacity:1}}
+.outup{transform:translateY(-70px);opacity:0;animation:outup 1.2s ease-in .6s both}
+@keyframes outup{0%,20%{transform:none;opacity:1}}
+.outdn{transform:translateY(60px);opacity:0;animation:outup 1.2s ease-in .3s both}
+.outaway{transform:translate(70px,50px) rotate(25deg);opacity:0;animation:outup 1.1s ease-in .3s both}
+.nutm{animation:nutm 2.6s ease-in-out .3s both}
+@keyframes nutm{0%{transform:none}25%,60%{transform:translateY(40px);opacity:.5}100%{transform:none;opacity:1}}
+.rise{transform-box:fill-box;transform-origin:bottom;animation:rise 1.4s ease-out .2s both}
+@keyframes rise{from{transform:scaleY(.05)}}
+.peel{transform:translate(140px,-110px) rotate(-12deg);opacity:0;animation:peel 1.4s ease-in .5s both}
+@keyframes peel{0%,20%{transform:none;opacity:1}}
+.scrub{transform:translate(var(--sx),var(--sy));animation:scrub .5s ease-in-out .2s 6 alternate both}
+@keyframes scrub{to{transform:translate(calc(var(--sx) + 140px),calc(var(--sy) + 80px))}}
+.wipeg{transform:translate(90px,120px);animation:wipeg 2.4s ease-in-out .2s both}
+@keyframes wipeg{0%{transform:translate(90px,70px)}25%{transform:translate(310px,70px)}50%{transform:translate(310px,240px)}75%{transform:translate(90px,240px)}100%{transform:translate(90px,120px)}}
+.brushm{animation:brushm 1s linear .3s both;transform:translate(138px,78px)}
+@keyframes brushm{0%{transform:translate(138px,78px)}25%{transform:translate(262px,78px)}50%{transform:translate(262px,232px)}75%{transform:translate(138px,232px)}100%{transform:translate(138px,78px)}}
+.rollm{transform:translate(var(--rx),var(--ry));animation:rollm .9s ease-in-out 1s 4 alternate both}
+@keyframes rollm{to{transform:translate(var(--rx),calc(var(--ry) - 50px))}}
+.sweep{transform:translate(300px,250px);animation:sweep 2.2s ease-in-out .9s both}
+@keyframes sweep{0%{transform:translate(100px,50px)}25%{transform:translate(300px,50px)}50%{transform:translate(300px,250px)}75%{transform:translate(100px,250px)}100%{transform:translate(300px,250px)}}
+.gunm{transform:translate(var(--gx2),var(--gy2));animation:gunm 1.6s ease-in-out .3s both}
+@keyframes gunm{from{transform:translate(var(--gx1),var(--gy1))}}
+.zoomin{transform-box:fill-box;transform-origin:center;animation:zoomin .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+@keyframes zoomin{from{transform:scale(2.2);opacity:0}}
+.an2{animation:fade .4s 1s both}.an3{animation:fade .4s 1.6s both}.an4{animation:fade .4s 2.2s both}.an5{animation:fade .4s 2.8s both}
+@media(prefers-reduced-motion:reduce){svg *{animation:none!important}.hookm{display:none}.roll,.roll2{display:none}}
+@media(max-width:600px){h1{font-size:26px}.do{font-size:16px}.bnav button{padding:0 10px}.bnav .lbl{display:none}}
+
+</style>
+</head>
+<body>
+<header class="top">
+<button class="ib" id="menuBtn" aria-label="Vis alle trin"></button>
+<div class="hd"><div class="ht" id="hPhase">Orbital Shower Hatch R3</div><div class="hs" id="hStep">Fixture installation</div></div>
+<button class="ib" id="replay" aria-label="Afspil animationen igen"></button>
+</header>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<main>
+<div class="step">
+<div class="figw"><div class="fig" id="fig"></div></div>
+<article class="body" id="body" aria-live="polite"></article>
+</div>
+</main>
+<nav class="bnav" aria-label="Trin">
+<button id="prev" aria-label="Forrige trin"></button>
+<button id="doneBtn" aria-pressed="false"></button>
+<button id="next" aria-label="Næste trin"></button>
+</nav>
+<div class="drawer" id="drawer" hidden>
+<div class="dpanel" role="dialog" aria-label="Alle trin">
+<div class="dhead"><b>Alle trin</b><button class="ib" id="closeD">Luk</button></div>
+<div id="dopts"></div>
+<nav id="dlist"></nav>
+<p style="font-size:13px;color:var(--mut);margin-top:18px">Kilde: Orbital Systems, Fixture installation, Orbital Shower Hatch R3 (OS8733-E), 5-06-0045 DA, udgivet 2026-05-11. Fif mærket "Fif fra Claude" står ikke i manualen.</p>
+</div>
+</div>
+<script>
+/* Indhold: Orbital Shower Hatch R3 (OS8733-E), Fixture installation, 5-06-0045 DA, 2026-05-11.
+   Hvert trin har sidehenvisning (pg). x = Claudes fif, IKKE fra manualen. */
+const PHASES=[
+{id:'p0',t:'Før du starter',pg:'4–21'},
+{id:'p1',t:'Forbered bruseområdet',pg:'22–26'},
+{id:'p2',t:'Monter afløb',pg:'27–30'},
+{id:'p3',t:'Rør til lækageindikation',pg:'31–32'},
+{id:'p4',t:'Brusehoved og omskifter',pg:'33–35'},
+{id:'p5',t:'Hovedbruser',pg:'36'},
+{id:'p6',t:'Audio',pg:'37–38',o:'audio'},
+{id:'p7',t:'Wall Box',pg:'38–42'},
+{id:'p8',t:'Rør og tilslutninger',pg:'43–52'},
+{id:'p9',t:'Forbered til fliser',pg:'53–54'},
+{id:'p10',t:'Vandtætning',pg:'55–59'},
+{id:'p11',t:'Fliser',pg:'60–63'},
+{id:'p12',t:'Færdig',pg:'64'}
+];
+const SE1=['Afløbsrøret skal slutte i et vådzoneområde med fugtbarriere og gulvafløb, men må ikke slutte inde i bruserummet.','Lækindikatorens indvendige diameter skal være mindst 20 mm.','Udløbet må ikke placeres tættere end 60 mm fra gulvets eller den tilstødende vægs vandtætningslag.','Afløbsrøret skal installeres med fald fra elementkabinettet og ned mod gulvet.','Omløbet må ikke være deformt. Deformation kan give vandlækage.','Ledningen fra lækindikatoren skal renses, så utæt vand ikke forhindres i at løbe ud.'];
+const SE2=['Spildevandsledningen udlægges med fald i hele ledningens længde.','Ledningerne etableres under hensyn til de bevægelser, der kan forventes i anlægsperioden og under drift.','Fastgørelser monteres efter leverandørens installationsvejledning. En fastgørelse må højst sidde 200 mm fra gulvafløbet.','Rør, der skal indstøbes: fastgørelser efter leverandørens vejledning, alternativt ved alle forgreningsrør, muffer, bøjninger, aflejringer og på lige strækninger i et omfang, så rørets position ikke ændrer sig.'];
+const STEPS=[
+/* ---------- FØR DU STARTER ---------- */
+{id:'start',ph:'p0',sc:'overview',pg:'4, 7',t:'Vælg din installation',
+d:'Guiden følger manualen <b>Fixture installation</b> for Orbital Shower Hatch R3 (OS8733-E): bruseområdet, rørføring, tilslutninger, vandtætning, fliser, Wall Box og afløb. Core, Control Dial, loftbruser og håndbrusersæt installeres bagefter efter <b>Technology installation manual</b>.',
+legend:[['1','Loftbruser'],['2','Control Dial'],['3','Håndbrusersæt (håndbruser, omskifter og holder)'],['4','Orbital Shower Core (RSK 835 91 20) og Wall Box (RSK 829 64 37), i eller uden for bruserområdet'],['5','Afløbsenhed (RSK 711 54 63) og udløbsenhed (RSK 711 99 33)']],
+b:['Manualen gælder alle bruservarianter, men viser kun Orbitals hoved- og håndbruservariant.'],
+w:[['Læs først','Læs Safety Guide, før installationen påbegyndes.']],options:true},
+{id:'krav',ph:'p0',sc:'reqs',pg:'9–10',t:'Tjek placeringskravene',
+d:'Core og Wall Box kan sidde på badeværelset (inden for eller uden for bruseområdet) eller i et tilstødende rum. Planlæg placeringen, før du bygger.',
+m:[['A','Toppen af Wall Box lavere end bunden af hovedbruseren'],['B','Wall Box min. 160 mm over færdig gulvhøjde'],['C','Rør Core → afløbsenhed: fald mod afløbsenheden, max 3000 mm (centrum til centrum)'],['D','Vægoverflade i alt max 15 mm (f.eks. 10 mm flise + 5 mm fliseklæb)']],
+c:['Bøjninger på afløbsrøret kun med 45°. En 90° bøjning laves af to 45°.','Max seks 45° bøjninger i alt, vandret og lodret.'],
+b:['Sidder Core direkte under omskifteren og håndbruseren: min. 140 mm fra toppen af døren til bunden af omlederen, så døren kan vippes åben.','Orbital anbefaler da at placere omlederen til højre for håndbruserholderen, så der er plads til tilslutningerne til Core.','Core R3 opfylder de svenske krav til tilbageløb efter SS-EN 1717 uden ekstra produkter, også når Core monteres inden for vandspejlets afstand til toilet eller bidet.']},
+{id:'spec',ph:'p0',sc:'spec',pg:'8',t:'Tjek el og vand',
+d:'Forsyningen skal være klar, før væggen lukkes.',
+m:[['Sikringsgruppe','Én pr. bruser'],['Spænding','Enfaset 230 VAC, 50–60 Hz, 16 A'],['Fast ledning','Min. 2,5 mm² (16 A-kreds)'],['Net','Wi-Fi 2,4/5 GHz med kode, eller Ethernet'],['Vandtilslutning','Adskilt varm og kold, 2× hun G 1/2" drejemøtrik'],['Koldt vand','4–25 °C'],['Varmt vand','50–65 °C'],['Tryk','2–10 bar, max PN10'],['Indløb','9 l/min pr. indløb, varmt og koldt'],['Hårdhed','3–14 °dH (53–250 mg CaCO3/l)'],['Jern','< 0,3 mg/l']],
+b:['Lavere sikring giver lavere vandgennemstrømning: 10 A = 6 l/min, 13 A = 8 l/min, 16 A = 12 l/min.','Brusestrøm efter forsyningstryk: 2 bar = 7,5 l/min, 3 bar = 9,5 l/min, 4 bar = 11 l/min.']},
+{id:'genbrug',ph:'p0',sc:'recirc',pg:'13',t:'Planlæg for optimal genanvendelse',
+d:'Bruseområdets udformning afgør, hvor godt vandet recirkuleres. Tre faktorer giver fuld effekt og størst vandbesparelse.',
+m:[['Gulvhældning','Anbefalet 20 mm/m mod afløbet'],['Gulvvarme','Så tæt på gulvarmaturet som muligt'],['Lukket brusezone','Vægge og døre helt ned til gulvet']],
+b:['Gulvvarme i bruseområdet reducerer afkølingen af vandet.','En lukket brusezone mindsker varmetabet betydeligt.']},
+{id:'tredje',ph:'p0',sc:'thirdparty',pg:'12, 33',t:'Brusere og omskifter fra tredjepart',
+d:'Gælder kun, hvis du ikke bruger Orbitals egne brusere og omskifter. Kontakt Orbital Support for detaljer.',
+c:['Ingen flowbegrænsere i brusehoveder og omskifter.','Så lavt modtryk som muligt. For højt modtryk giver svagere flow, kortere filterlevetid og højere pumpelyd.','Helst under 1 bar modtryk ved 12 l/min og under 0,7 bar ved 10 l/min, hver for sig.','Brug en omskifter til vægintegration, der ikke lukker vandvejen: står den midt imellem to udløb, skal der stadig komme vand ud af begge.'],
+b:['Ved tredjepartskomponenter eller installation uden håndbruser skal trinnene under Brusehoved og omskifter tilpasses, og leverandørens anvisninger følges.']},
+{id:'taet',ph:'p0',sc:'seal',pg:'11',t:'Sådan tætner du skruehuller i vådzonen',
+d:'Forsegl alle borehuller i henhold til branchereglerne. Tegningen viser rækkefølgen for træ og for massiv konstruktion.',
+m:[['Træ','1 bor · 2 tætningsmasse'],['Massiv','1 bor · 2 tætningsmasse · 3 dyvel · 4 tætningsmasse'],['Lag','A træ/beton · B membran · C fliseklæb · D flise']],
+w:[['Pas på','Installation i Sverige skal følge Säker Vatten. Alle monteringer i vådzonen skal tætnes mod vandtætningslaget på væg eller gulv. Tætningsmaterialet skal klæbe til underlaget og være vandafvisende, formbestandigt og ældningsbestandigt.']]},
+{id:'dele',ph:'p0',sc:'parts',pg:'16–18',t:'Pak ud og tjek delene',
+d:'Sæt flueben ved hver del. Antal står efter navnet.',parts:true},
+{id:'maal',ph:'p0',sc:'dims',pg:'19–21',t:'Lær målene og punktet X',
+d:'<b>X</b> er gulvniveauet, hvor vandtætningen forbindes med afløbsenhedens flange. Alle højder i guiden måles fra X.',
+m:[['Control Dial','1450 mm over X'],['Omskifter og holder','1100 mm over X, 150 mm til hver side af centerlinjen'],['Wall Box','588 × 893 mm, dybde 148 mm (indvendigt 477 × 753 mm, tegning)'],['Afløbsenhed','780 mm lang, 184 mm (sidevisning), 140 mm under gulvlinjen med vandlås (tegning)'],['Vandlås','86 mm (alternativer fra 52 mm)'],['Loftbruser','Arm 575 mm, hoved Ø250 mm']],
+w:[['Vigtigt','Indgående postevand kan kun trækkes ind fra oversiden.'],['Vigtigt','Lækageindikatoren skal monteres mindst 60 mm fra gulvet eller væggen.']],
+b:['Manualen viser ét scenarie. Juster længder og bøjninger på rør, kabler og slanger efter dit eget, inden for kravene (max 3000 mm og max seks 45° bøjninger).']},
+{id:'audiomaal',ph:'p0',o:'audio',sc:'audiodim',pg:'14',t:'Audio: mål og placering',
+d:'Kun med Orbital Audio (tilkøb). Audio Fixture sidder i væggen mellem hovedbruser og Control Dial.',
+m:[['Audio Fixture','440 × 320 mm, dybde 55 mm']],
+c:['Fri plads omkring højttaleren. Den må ikke røre slanger bag Audio Fixture.'],
+b:['Orbital anbefaler en ny indervæg i bruseområdet. Det giver bedre lyd og mindre lyd til naborummet.']},
+/* ---------- 1 FORBERED BRUSEOMRÅDET ---------- */
+{id:'1-1',ph:'p1',sc:'frameBox',pg:'22',t:'Indram Wall Box',
+d:'Indram området, hvor Wall Box skal sidde. Sørg for, at Wall Box passer ind i væggen.',
+m:[['Lysning','588 mm'],['Stolpedybde','145 mm']]},
+{id:'1-2',ph:'p1',sc:'frameWall',pg:'23',t:'Byg væggen i bruseområdet',
+d:'Opbyg vægkonstruktionen i bruseområdet.',
+b:['Sidder Wall Box ikke i bruseområdet, kan der bruges 95 mm stolper.']},
+{id:'1-3',ph:'p1',sc:'markX',pg:'24',t:'Afmærk gulvniveau X',
+d:'Afmærk gulvniveauet, hvor vandtætningen skal forbindes med afløbsenhedens flange. Det er mål <b>X</b>, og det sikrer plads nok til afløbsenheden.',
+x:['Sæt markeringen et sted, der stadig kan ses, når der er sat beklædning op. Du skal måle fra X i mange trin.']},
+{id:'1-4',ph:'p1',sc:'braces',pg:'24',t:'Installér tværstivere',
+d:'Sæt tværstivere ind mellem stolperne i bruseområdet efter målene.',
+m:[['Øverst (hovedbruser)','145 × min. 45 mm, 1900–2300 mm over X, 50 mm inde fra stolpens forkant'],['Midt (4 stk.)','45 × 45 mm, nederste 1045 mm over X, afstande 120 / 110 / 120 mm'],['Nederst','Min. 90 × min. 45 mm, ved X']],
+w:[['Pas på','Stiverne skal være i niveau og sidde efter de anbefalede mål. Ellers bliver bruserinstallationen skæv.']],
+x:['Brug vaterpas eller laser på hver stiver, før den skrues fast.']},
+{id:'1-5',ph:'p1',sc:'drill',pg:'25',t:'Bor huller i stolperne',
+d:'Bor huller i stolperne mellem bruseområdet og det sted, hvor Core skal installeres.',
+b:['Juster åbningerne i stolperne og vægbeklædningen efter placeringen af håndbruser og Control Dial.'],
+audio:'Bor ekstra huller til højttalerkablet.'},
+{id:'1-6',ph:'p1',sc:'cladding',pg:'26',t:'Monter vægbeklædning',
+d:'Monter vægbeklædning som vist. Følg lokale regler.',
+m:[['Hul','Ø75 mm'],['Placering','Centreret i bruseområdet (Z = Z)'],['Højde','Centrum 30 mm under X']]},
+/* ---------- 2 MONTER AFLØB ---------- */
+{id:'2-1',ph:'p2',sc:'drainHook',pg:'27',t:'Sæt udløbsenheden på',
+d:'Sæt udløbsenheden på plads med de to kroge på undersiden af afløbet. Sæt vandlåsen i, og fold beskyttelsesdækslet tilbage over afløbsenheden.',
+p:[['Afløbsenhed','RSK 711 54 63'],['Udløbsenhed','RSK 711 99 33']],
+w:[['Pas på','VVS- og elarbejde skal udføres efter lokale regler af en autoriseret professionel.'],['Pas på','Fjern ikke beskyttelsesdækslet, før rammen er monteret i et senere trin.']]},
+{id:'2-2',ph:'p2',sc:'drainScrew',pg:'27',t:'Skru afløbsenheden fast',
+d:'Brug alle de medfølgende skruer (7) til at fastgøre afløbsenheden.',
+m:[['Højde','Flangen i niveau med X'],['Side','Centreret i brusekabinen (Z = Z)']],c:['Alle 7 skruer sidder i.']},
+{id:'2-3',ph:'p2',sc:'sewer',pg:'28',t:'Forbind til kloakken',
+d:'Forbind afløbsenheden til kloaksystemet efter lokale regler. Tegningen viser udløbet ført ned med bøjninger (rigtigt) og ikke med en skarp 90° bøjning (forkert).',
+p:[['Forankringer','leveres af kunden']],
+b:['Brug de to 45° rørbøjninger, der følger med sættet til afløbsenheden. En 90° bøjning må ikke bruges.'],s:SE2},
+{id:'2-4',ph:'p2',sc:'pipeBack',pg:'28–29',t:'Sæt afløbsrøret på afløbsenheden',
+d:'Fastgør afløbsrøret til bagsiden af afløbsenheden. Røret går til Core i Wall Box.',
+p:[['Reduktion 50–40 mm','RSK 291 03 56'],['Rør 50 mm, 100 cm','RSK 283 20 03'],['Fitting 40 mm × 45°','RSK 291 03 41'],['Bøjning 50 mm × 45°','RSK 283 20 31']],
+b:['Påfør silikonebaseret smøremiddel ved samlingerne efter leverandørens anbefaling.','Brug de to 45° rørbøjninger fra sættet. En 90° bøjning må ikke bruges.'],
+c:['Fald mod afløbsenheden hele vejen.','Max 3000 mm og max seks 45° bøjninger.'],s:SE2},
+{id:'2-5',ph:'p2',sc:'pipeFix',pg:'29',t:'Fastgør afløbsrøret',
+d:'Fastgør afløbsrøret efter lokale regler.',
+w:[['Pas på','Fastgør og forankr rør og fittings, så de ikke kan flytte sig eller gå fra hinanden.']]},
+{id:'2-6',ph:'p2',sc:'leak',pg:'30',t:'Lav en lækagekontrol',
+d:'Kontroller samlingerne for lækager.',
+s:['Lækagetest er påkrævet. Afløbet prøveskylles og inspiceres visuelt, så samlingen er tæt.','Lækagetesten skal dokumenteres.'],
+x:['Tag et foto af rørføringen med målebånd i billedet, før den bliver lukket inde.']},
+/* ---------- 3 LÆKAGEINDIKATION ---------- */
+{id:'3-1',ph:'p3',sc:'lkBend',pg:'31',t:'Skru afløbsbøjningen fast',
+d:'Manualen kalder det "afløbsrør": røret fra Wall Box til lækageudløbet (se s. 15, 20 og 63). Fastgør afløbsrørets bøjning med skruer på et passende sted mod vægstolpen.',
+p:[['LK Afløbsbøjning V2 komplet','RSK 188 26 11']],
+m:[['Lækageindikator','Min. 60 mm fra gulv eller væg']],s:SE1},
+{id:'3-2',ph:'p3',sc:'lkPipe',pg:'31',t:'Sæt røret i bøjningen',
+d:'Slut afløbsrørets bøjning til røret. Røret skal i bund i bøjningen.',
+m:[['Indstik','Ca. 20 mm']],p:[['Rør til Control Dial og lækageindikation','RSK 187 06 65']]},
+{id:'3-3',ph:'p3',sc:'lkRun',pg:'32',t:'Træk røret til Wall Box',
+d:'Træk røret til den position, hvor Wall Box skal installeres.'},
+/* ---------- 4 BRUSEHOVED OG OMSKIFTER ---------- */
+{id:'4-1',ph:'p4',sc:'pexRun',pg:'33',t:'Træk PEX-rørene',
+d:'Træk PEX-rørene fra bruseområdet til det sted, hvor Core skal installeres.',
+p:[['Rørvinkel','RSK 187 79 99'],['PEX-slange med rør, 550 cm','RSK 188 23 36']],
+b:['Uden håndbruser eller med tredjepartskomponenter: tilpas trinnene til dit scenarie, og følg Orbitals krav (s. 12) og leverandørens anvisninger.']},
+{id:'4-2',ph:'p4',sc:'pexElbow',pg:'33',t:'Monter PEX i rørvinklerne',
+d:'Montér PEX-rørene i rørvinklerne.',m:[['PEX ud af vinklen','Min. 100 mm']],
+x:['Mål de 100 mm, før du afkorter. PEX kan ikke forlænges bagefter.']},
+{id:'4-3',ph:'p4',sc:'plate',pg:'34',t:'Monter vinklerne i pladen',
+d:'Monter rørvinklerne i vægpistolmonteringspladen.',
+w:[['Pas på','Core skal forbindes til det øverste indløb.'],['Pas på','Bruserhovedet skal forbindes til det nederste indløb.']]},
+{id:'4-4',ph:'p4',sc:'bracket',pg:'34',t:'Monter vægbeslaget',
+d:'Skru vægbeslaget fast på tværstiverne.',
+m:[['Højde','1125 mm over X'],['Side','150 mm fra centerlinjen'],['Skruer','2× forsænket, rustfrit stål']],
+b:['Manualen viser 1100 mm på s. 20 (omskifter og holder) og 1125 mm på s. 34 (vægbeslaget). Brug 1125 mm til beslaget som på tegningen i dette trin. Er du i tvivl, så spørg Orbital Support.']},
+{id:'4-5',ph:'p4',sc:'dialBracket',pg:'35',t:'Monter beslaget til Control Dial',
+d:'Monter vægbeslaget med Control Dial-røret. Brusehoved og Control Dial skal være centreret lodret.',
+m:[['Højde','1450 mm over X'],['Skruer','2× forsænket, rustfrit stål']]},
+{id:'4-6',ph:'p4',sc:'holders',pg:'35',t:'Fastgør rørene',
+d:'Fastgør Control Dial-røret og omskifterrøret efter branchereglerne.',
+p:[['Holderrør','RSK 188 21 50 (10 stk. i sættet)']]},
+/* ---------- 5 HOVEDBRUSER ---------- */
+{id:'5-1',ph:'p5',sc:'uniPush',pg:'36',t:'Monter vægboksen UNI Push',
+d:'Mål og marker placeringen af vægboks UNI Push, og følg vægboksens egen vejledning. Monter den med fire skruer forfra. Installationen skal følge branchereglerne.',
+p:[['Vægboks UNI Push V2','RSK 188 26 57 / 188 21 81']],m:[['Højde','1900–2300 mm over X'],['Skruer','4× panhoved, rustfrit stål']]},
+{id:'5-2',ph:'p5',sc:'oring',pg:'36',t:'Sæt røret helt i',
+d:'Sørg for, at støtteomløbet er sat helt ind i røret, og at røret er sat helt ind og forbi O-ringen i vægboksen.',
+b:['Der findes to udgaver: UNI Push med udvendigt støtteomløb og med integreret støtteomløb. Begge skal forbi O-ringen.']},
+/* ---------- 6 AUDIO ---------- */
+{id:'6-1',ph:'p6',o:'audio',sc:'audioBattens',pg:'37',t:'Monter lægter til Audio',
+d:'Tjek først, at højttaleren er intakt og sidder fast på bagsiden af Audio Fixture. Monter to lægter mellem hovedbruseren og Control Dial, hvor Audio Fixture skal sidde. Den placering giver den bedste lyd.',
+m:[['Lægtelængde','320 mm'],['Under hovedbruserens vægboks','Min. 200 mm'],['Tilbagetrukket','55 mm (tegning)']]},
+{id:'6-2',ph:'p6',o:'audio',sc:'audioFix',pg:'37',t:'Skru Audio Fixture fast',
+d:'Placer Audio Fixture i niveau med forkanten af de lodrette lægter. Forbor og fastgør.',m:[['Skruer','6× forsænket, rustfrit stål']]},
+{id:'6-3',ph:'p6',o:'audio',sc:'audioCable',pg:'38',t:'Før højttalerkablet frem',
+d:'Før højttalerkablet fra bagsiden af Audio Fixture gennem væggen til det sted, hvor Core skal installeres. Audio fortsætter under Rør og tilslutninger.'},
+/* ---------- 7 WALL BOX ---------- */
+{id:'7-0',ph:'p7',sc:'door',pg:'38–39',t:'Åbn Wall Box-døren',
+d:'Sæt krogen i slidserne i højre side af døren, og træk lige ud.',p:[['Krog','fra vægsættet']]},
+{id:'7-1',ph:'p7',sc:'inlet',pg:'40',t:'Vælg indløbshul til afløbsrøret',
+d:'Vælg det indløbshul, der passer bedst til din installation: bund, bag, venstre eller højre. Ved side- eller bagindløb slår du hullet ud i pladen. Tryk på et hul for at se.',
+p:[['Wall Box','RSK 829 64 37']],
+w:[['Pas på','Bruger du side- eller baghul, skal beskyttelsesproppen blive siddende i bundhullet.']]},
+{id:'7-2',ph:'p7',sc:'grommet',pg:'41',t:'Monter gennemføringstætningen',
+d:'Monter rørgennemføringstætningen i det valgte indløbshul. Springes over ved bundindløb.',
+p:[['Rørgennemføringstætning','RSK 188 27 27']],
+m:[['Venstre hul','Tætningen monteres udad'],['Bag- eller højre hul','Udad eller indad']]},
+{id:'7-3',ph:'p7',sc:'boxIn',pg:'42',t:'Monter Wall Box',
+d:'Monter Wall Box i niveau med gipsvæggens forkant.',
+c:['Toppen af Wall Box er lavere end bunden af hovedbruseren.','Wall Box sidder min. 160 mm over færdig gulvhøjde.']},
+/* ---------- 8 RØR OG TILSLUTNINGER ---------- */
+{id:'8-1',ph:'p8',sc:'lkConnect',pg:'43',t:'Tilslut lækagerøret til Wall Box',
+d:'Tilslut afløbsrøret (røret til lækageindikation) til Wall Box.',
+p:[['LK Afløbsbøjning','RSK 188 26 11'],['Del vist på tegningen','RSK 188 07 62'],['PEX-slange med rør Ø25 mm (varmt og koldt)','leveres af kunden'],['Strømkabel med rør Ø16 mm','leveres af kunden'],['Forankringer','leveres af kunden']]},
+{id:'8-2',ph:'p8',sc:'cone50',pg:'44',t:'Tilpas keglen til 50 mm-røret',
+d:'Tilskær keglen efter rørets diameter (50 mm).'},
+{id:'8-3',ph:'p8',sc:'pipeIn',pg:'44',t:'Før afløbsrøret ind i Wall Box',
+d:'Før afløbsrøret (50 mm-røret fra afløbsenheden) ind i vægboksen.',m:[['Ind i boksen','Min. 10 mm, max. 20 mm']]},
+{id:'8-4',ph:'p8',sc:'cones',pg:'45',t:'Tilpas keglerne til rørene',
+d:'Tilskær hver kegle efter diameteren på det rør, der skal igennem.',m:[['Trin på keglen','Ø32 · Ø25 · Ø16–20 · Ø12 mm']]},
+{id:'8-5',ph:'p8',sc:'topEntry',pg:'45',t:'Træk rørene ind i Wall Box',
+d:'Træk rørene til den rigtige position i Wall Box. Hver indføring har sit symbol. Tryk på et symbol.',
+x:['Mærk rørene i begge ender, før du trækker dem.']},
+{id:'8-6',ph:'p8',sc:'trim',pg:'46',t:'Afkort tomrør og PEX-rør',
+d:'Afkort tomrørene og PEX-rørene inde i Wall Box.',
+m:[['PEX','150 mm målt fra Wall Box-toppen (tegning)'],['Tomrør','Min. 10 mm forbi keglen (tegning)']],
+b:['PEX-længden kan justeres efter den kobling, der bruges senere.']},
+{id:'8-7',ph:'p8',sc:'power',pg:'46, 8',t:'Sæt strømkablet i elboksen',
+d:'Sæt strømkablet i elboksen i Wall Box.',
+m:[['Forsyning','230 VAC, 16 A, enfaset'],['Ledning','Min. 2,5 mm²'],['Gruppe','Én pr. bruser']],
+w:[['Advarsel','Elinstallationen skal udføres efter lokale regler af en kvalificeret elektriker.']],
+x:['Danmark: manualen siger kun "lokale regler". Relevant er bl.a. DS/HD 60364-7-701 (områder med bad eller bruser). Tjek selv kravene til zoner og beskyttelse.']},
+{id:'8-8',ph:'p8',o:'wifi',sc:'wifi',pg:'47',t:'Installér Wi-Fi-antennen',
+d:'Skru Wi-Fi-antennen på oversiden af Wall Box. Bruger du Ethernet, så spring til næste trin.',p:[['Wi-Fi-antenne','fra vægsættet']]},
+{id:'8-9',ph:'p8',o:'eth',sc:'ethOff',pg:'48',t:'Ethernet: skru antennebeslaget af',
+d:'Kun ved Ethernet. Skru antennebeslaget af.'},
+{id:'8-10',ph:'p8',o:'eth',sc:'ethCoupling',pg:'49',t:'Ethernet: monter rørkoblingen',
+d:'Monter ethernet-rørkoblingen.',p:[['Wall Box ethernet stik','fra vægsættet']]},
+{id:'8-11',ph:'p8',o:'eth',sc:'ethPipe',pg:'49',t:'Ethernet: tilslut røret',
+d:'Tilslut røret til koblingen.'},
+{id:'8-a1',ph:'p8',o:'audio',sc:'spkCut',pg:'50',t:'Audio: afkort højttalerkablet',
+d:'Skær højttalerkablet over, så det når ud til forstærkeren.',m:[['Kabellængde i boksen','Min. 400 mm']]},
+{id:'8-a2',ph:'p8',o:'audio',sc:'spkStrip',pg:'50',t:'Audio: tilslut højttalerkablet',
+d:'Afisoler højttalerkablet, og fastgør det i forstærkeren.'},
+{id:'8-a3',ph:'p8',o:'audio',sc:'stubSwap',pg:'51',t:'Audio: skift stubantennen',
+d:'Fjern stubantennen fra forstærkeren, og sæt antennekablet i stedet.'},
+{id:'8-a4',ph:'p8',o:'audio',sc:'rodAnt',pg:'51',t:'Audio: monter stavantennen',
+d:'Slut antennekablet til stavantennen, og fastgør antennen på oversiden af Wall Box.'},
+{id:'8-a5',ph:'p8',o:'audio',sc:'amp',pg:'52',t:'Audio: monter forstærkeren',
+d:'Løsn møtrikken på det nederste beslag. Sæt forstærkeren i det øverste beslag. Sæt derefter den nederste møtrik på, og skru den fast.'},
+/* ---------- 9 FORBERED TIL FLISER ---------- */
+{id:'9-1',ph:'p9',sc:'boards',pg:'53',t:'Monter vægplader',
+d:'Monter vægplader efter gældende branchestandarder.',m:[['Huller i pladerne','Bor max. Ø25 mm']],
+w:[['Pas på (Audio)','Påfør konstruktionslim på Audio Fixture og på alle vægpladelag, der dækker den.']],
+x:['Fotografér rør og stivere med målebånd, før pladerne lukker væggen.']},
+{id:'9-2',ph:'p9',sc:'raise',pg:'54',t:'Hæv gulvet',
+d:'Hæv gulvet efter lokale regler til samme niveau som bunden af den bøjede kant på afløbsenhedens fals.'},
+{id:'9-3',ph:'p9',sc:'slope',pg:'54, 13',t:'Lav fald mod afløbet',
+d:'Lav fald mod afløbsenheden efter lokale regler.',m:[['Fald','Min. 2 % (anbefalet 20 mm/m)']]},
+/* ---------- 10 VANDTÆTNING ---------- */
+{id:'10-0',ph:'p10',sc:'wpOverview',pg:'55, 5',t:'Overblik: hvor der skal membran',
+d:'Membranen skal omkring de 4 gennemføringer i væggen og på metalflangerne på Wall Box og afløbsenheden. Uden for Sverige følges branchereglerne for vådrum.',
+p:[['Rørmembran til omskifter','leveres af kunden'],['Rørmembran til hovedbruser','leveres af kunden'],['Rørmembran til Control Dial','leveres af kunden']],
+seList:true,
+x:['Danmark: manualen nævner ikke danske regler. Relevant er bl.a. BR18 § 339 (vådrum) og SBi-anvisning 252 Vådrum. Tjek selv kravene.']},
+{id:'10-1',ph:'p10',sc:'coverOff',pg:'56',t:'Fjern beskyttelsesdækslet',
+d:'Fjern beskyttelsesdækslet fra afløbsenheden.'},
+{id:'10-2',ph:'p10',sc:'rough',pg:'56',t:'Gør metallet ru og rent',
+d:'Gør metaloverfladen på afløbsenheden og Wall Box ru, og rengør den med den medfølgende renseserviet.',
+b:['Alle flader skal være rene og fri for stoffer, der svækker vedhæftningen, f.eks. støv, syre og fedt.']},
+{id:'10-3',ph:'p10',sc:'degrease',pg:'57',t:'Affedt den fliserbare flade',
+d:'Rengør den fliserbare monteringsflade med et egnet affedtningsmiddel.'},
+{id:'10-4',ph:'p10',sc:'glue',pg:'57',t:'Påfør vandtætningslim',
+d:'Påfør vandtætningslim på metalflangerne på Wall Box og afløbsenheden.'},
+{id:'10-5',ph:'p10',sc:'liquid',pg:'58',t:'Påfør flydende membran',
+d:'Påfør flydende membran på de gulv- og vægflader, som afløbsmembranen og Wall Box-membranen skal dække.'},
+{id:'10-6',ph:'p10',sc:'membrane',pg:'58',t:'Sæt membranerne på',
+d:'Påfør de medfølgende vandtætningsmembraner omkring Wall Box og afløbsenheden. Tryk hårdt, og fjern luftlommer med et udjævningsværktøj.',
+c:['Ingen blærer eller folder.','Afløbsmembranen dækker både gulv og væg.']},
+{id:'10-7',ph:'p10',sc:'pipeMem',pg:'59',t:'Tætn rørgennemføringerne',
+d:'Påfør rørmembranerne efter producentens anvisning, så rørene ud af væggen er tætte. Gør de øvrige flader vandtætte efter producentens anvisning og branchereglerne.'},
+/* ---------- 11 FLISER ---------- */
+{id:'11-1',ph:'p11',sc:'frame',pg:'60',t:'Monter fliserammesættet',
+d:'Monter fliserammesættet på afløbsenheden.',m:[['Flisetykkelse','Max. 10 mm på væg og gulv']]},
+{id:'11-2',ph:'p11',sc:'trimBox',pg:'60',t:'Sæt profil rundt om Wall Box',
+d:'Installer flisebeklædningen rundt om Wall Box. Juster den kant-til-kant med indersiden af Wall Box.'},
+{id:'11-3',ph:'p11',sc:'tiles',pg:'61',t:'Sæt fliser på væggen',
+d:'Påfør fliser. Bor hullerne i fliserne med max. Ø30 mm.',m:[['Flisehuller','Max. Ø30 mm']],
+w:[['Pas på','Skær ikke PEX-slangerne. De skal stikke ud til de kommende trin.'],['Pas på','Brug ikke bor over 30 mm. Så dækker omskifteren ikke hullerne helt.']]},
+{id:'11-4',ph:'p11',sc:'grate',pg:'61',t:'Hold fliserne fri af risten',
+d:'Fliserne må ikke overlappe risten, så den kan tages af.',b:['Gulvfliserne skal være i niveau med eller højere end rammen.']},
+{id:'11-5',ph:'p11',sc:'doorTrim',pg:'62',t:'Sæt profil på døren',
+d:'Monter flisebeklædningen på døren.',m:[['Mellemrum mellem profiler','3 mm (tegning)'],['Krogen','2,5 mm bred']],
+b:['Krogen skal kunne komme ind i mellemrummet mellem fliseprofilerne, så døren kan åbnes.']},
+{id:'11-6',ph:'p11',sc:'doorTiles',pg:'62',t:'Lim fliser på døren',
+d:'Lim fliserne på døren med lim, der er egnet til formålet.',c:['Flisernes overflade flugter med de omgivende vægfliser.']},
+{id:'11-7',ph:'p11',sc:'silicone',pg:'63',t:'Fug med silikone',
+d:'Påfør silikonefugemasse omkring gulvafløbet og i resten af badeværelset.'},
+{id:'11-8',ph:'p11',sc:'rosette',pg:'63',t:'Monter udløbsskiven',
+d:'Monter udløbsskiven til lækageaftapning.'},
+/* ---------- FÆRDIG ---------- */
+{id:'done',ph:'p12',sc:'finish',pg:'64, 6',t:'Fixture installation er færdig',
+d:'Næste trin er Core, Control Dial, loftbruser og håndbruser (med omskifter og holder). Det står i <b>Technology installation manual</b>.',
+b:['Betjening af bruseren står i User Guide.','Garanti og service: orbital-systems.com/dk · support@orbital-systems.com']}
+];
+const KIT={
+floor:[['Afløbsvandtætningsmembran',1],['Fliserammesæt',1],['Afløbsenhed (RSK 711 54 63)',1],['Udløbsenhed (RSK 711 99 33)',1],['Skrue- og propsæt',1]],
+wall:[['Wall Box (RSK 829 64 37)',1],['Rørvinkel (RSK 187 79 99 / 188 27 00)',3],['Beslag',2],['Vægboks UNI Push V2 (RSK 188 21 81 / 188 26 57) med 4 skruer',1],['LK Afløbsbøjning V2 komplet (RSK 188 26 11)',1],['Reduktion 50–40 mm (RSK 291 03 56)',1],['Fitting 40 mm × 45°, M-F (RSK 291 03 41)',2],['Bøjning 50 mm × 45°, M-F (RSK 283 20 31)',6],['Rør 50 mm, 100 cm AS+ med omløb (RSK 283 20 03)',3],['Rør til Control Dial og lækageindikation, 350 cm (RSK 187 06 65)',2],['PEX-slange med rør, 550 cm (RSK 188 23 36)',1],['Holderrør (RSK 188 21 50)',10],['Rørklemmer',2],['Skruer',8],['Wall Box ethernet stik',1],['Wi-Fi-antenne',1],['Vandtætningsmembran',1],['Krog',1],['Rørgennemføringstætning (RSK 188 27 27)',1]],
+audio:[['Audio Fixture',1],['Højttaler med højttalerkabel',1],['Forstærker med forstærkerkabel og stubantenne',1],['Stavantenne',1],['Monteringssæt til stavantenne',1],['Kabel til stavantenne',1]],
+cust:['Vandtætningsrørmembran til omskifter','Vandtætningsrørmembran til hovedbruser','Vandtætningsrørmembran til Control Dial','PEX-slange med rør Ø25 mm til varmt og koldt vand','Strømkabel med rør Ø16 mm','Forankringer'],
+other:['Silikonebaseret smøremiddel (s. 29)','Affedtningsmiddel (s. 57)','Vandtætningslim (s. 57)','Flydende membran (s. 58)','Udjævningsværktøj (s. 58)','Konstruktionslim, kun Audio (s. 53)','Fliselim til døren (s. 62)','Silikonefugemasse (s. 63)']
+};
+const SE_MEM=['Adda system F','Ardex Tricom /A7+A8','Bostik Pro','Bostik Universal','Casco Folie','Centro CE TM#F System','Ecodur foliesystem','FF Kakel foliesystem','GKH F-System','KERABLOCK TEX 750','Kerasafe+','LIP Foliesystem 27','Mapeguard WP 90, WP 200','Midun foliesystem','Mira Vapourmat','PCI VG2014 Foliesystem','Schönox WSF','Sense Pro system F','Sopro AEB 815','Weber TEC Foliesystem','ZebraSystem F1'];
+
+/* ===== Tegnemotor: isometri + 2D-hjælpere ===== */
+const R1=v=>Math.round(v*10)/10;
+let CAM={k:.1,ox:0,oy:0};
+let UID=0;
+function P(x,y,z){return[CAM.ox+(x-y)*.866*CAM.k,CAM.oy+((x+y)*.5-z)*CAM.k]}
+function cam(k,cx,cy,cz,sx,sy){CAM={k:k,ox:0,oy:0};const a=P(cx,cy,cz);CAM.ox=(sx==null?200:sx)-a[0];CAM.oy=(sy==null?150:sy)-a[1]}
+function q(x,y,z){const a=P(x,y,z);return R1(a[0])+','+R1(a[1])}
+function poly(pts,c){return '<polygon class="'+c+'" points="'+pts.map(p=>q(p[0],p[1],p[2])).join(' ')+'"/>'}
+function pl(pts,c){return '<path class="'+(c||'ln')+'" d="M'+pts.map(p=>q(p[0],p[1],p[2])).join('L')+'"/>'}
+function box(x,y,z,w,d,h,c){
+ const T=[[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]];
+ const F=[[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]];
+ const Rt=[[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]];
+ return '<g class="bx '+(c||'')+'">'+poly(T,'f1')+poly(F,'f2')+poly(Rt,'f3')+'</g>'}
+function ell(c,r,plane,cls,r2){const pts=[];r2=r2==null?r:r2;for(let i=0;i<28;i++){const t=i/28*6.2832,a=Math.cos(t)*r,b=Math.sin(t)*r2;let p;if(plane==='xz')p=[c[0]+a,c[1],c[2]+b];else if(plane==='yz')p=[c[0],c[1]+a,c[2]+b];else p=[c[0]+a,c[1]+b,c[2]];pts.push(q(p[0],p[1],p[2]))}return '<polygon class="'+(cls||'ln')+'" points="'+pts.join(' ')+'"/>'}
+function pipe(pts,w,c){const d='M'+pts.map(p=>q(p[0],p[1],p[2])).join('L');return '<path class="po" d="'+d+'" style="stroke-width:'+R1(w+2.6)+'px"/><path class="'+(c||'pi')+'" d="'+d+'" style="stroke-width:'+R1(w)+'px"/>'}
+function pipe2(d,w,c){return '<path class="po" d="'+d+'" style="stroke-width:'+R1(w+2.6)+'px"/><path class="'+(c||'pi')+'" d="'+d+'" style="stroke-width:'+R1(w)+'px"/>'}
+function iv(dx,dy,dz){const a=P(dx,dy,dz),o=P(0,0,0);return[a[0]-o[0],a[1]-o[1]]}
+function A(inner,o){o=o||{};const s=o.s||(o.v?iv(o.v[0],o.v[1],o.v[2]):[0,0]);return '<g class="'+(o.c||'an')+'" style="--tx:'+R1(s[0])+'px;--ty:'+R1(s[1])+'px;--d:'+(o.d||0)+'s">'+inner+'</g>'}
+function FD(inner,d){return '<g class="fd" style="--d:'+(d||0)+'s">'+inner+'</g>'}
+function POP(inner,d){return '<g class="pop" style="--d:'+(d||0)+'s">'+inner+'</g>'}
+function DR(d,c,dl){return '<path class="'+(c||'ln')+' dr" pathLength="1" style="--d:'+(dl||0)+'s" d="'+d+'"/>'}
+function L(x1,y1,x2,y2,c){return '<path class="'+(c||'ln')+'" d="M'+R1(x1)+','+R1(y1)+'L'+R1(x2)+','+R1(y2)+'"/>'}
+function PA(d,c){return '<path class="'+(c||'ln')+'" d="'+d+'"/>'}
+function RC(x,y,w,h,c,rx){return '<rect class="'+(c||'ln')+'" x="'+R1(x)+'" y="'+R1(y)+'" width="'+R1(w)+'" height="'+R1(h)+'"'+(rx?' rx="'+rx+'"':'')+'/>'}
+function CI(x,y,r,c){return '<circle class="'+(c||'ln')+'" cx="'+R1(x)+'" cy="'+R1(y)+'" r="'+R1(r)+'"/>'}
+function T(x,y,s,c,an){return '<text class="'+(c||'t')+'" x="'+R1(x)+'" y="'+R1(y)+'" text-anchor="'+(an||'middle')+'">'+s+'</text>'}
+function G(inner,tr,c){return '<g'+(c?' class="'+c+'"':'')+(tr?' transform="'+tr+'"':'')+'>'+inner+'</g>'}
+/* målelinje mellem to punkter, label ved siden af */
+function dim(x1,y1,x2,y2,lab,o){o=o||{};const off=o.off==null?0:o.off,dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+ const a1=x1+nx*off,b1=y1+ny*off,a2=x2+nx*off,b2=y2+ny*off,t=4;
+ let s='';if(off)s+=L(x1,y1,a1+nx*3*Math.sign(off),b1+ny*3*Math.sign(off),'dl')+L(x2,y2,a2+nx*3*Math.sign(off),b2+ny*3*Math.sign(off),'dl');
+ s+=DR('M'+R1(a1)+','+R1(b1)+'L'+R1(a2)+','+R1(b2),'dm',o.d||0);
+ s+=L(a1-dx/len*0+nx*t,b1+ny*t,a1-nx*t,b1-ny*t,'dm')+L(a2+nx*t,b2+ny*t,a2-nx*t,b2-ny*t,'dm');
+ const lx=(a1+a2)/2+nx*(o.lo==null?12:o.lo)*(o.ls||1),ly=(b1+b2)/2+ny*(o.lo==null?12:o.lo)*(o.ls||1)+4;
+ s+=FD(T(lx,ly,lab,'td',o.an||'middle'),(o.d||0)+.5);return '<g class="dim">'+s+'</g>'}
+/* tyk stribet pil (som i manualen) der peger på x2,y2 */
+function arrow(x1,y1,x2,y2,o){o=o||{};const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len,nx=-uy,ny=ux,w=o.w||7;
+ const hx=x2-ux*w*2.2,hy=y2-uy*w*2.2;
+ let s='<polygon class="ar" points="'+[[x2,y2],[hx+nx*w*1.5,hy+ny*w*1.5],[hx-nx*w*1.5,hy-ny*w*1.5]].map(p=>R1(p[0])+','+R1(p[1])).join(' ')+'"/>';
+ s+='<polygon class="ar" points="'+[[hx+nx*w*.62,hy+ny*w*.62],[hx-nx*w*.62,hy-ny*w*.62],[hx-ux*w*1.6-nx*w*.62,hy-uy*w*1.6-ny*w*.62],[hx-ux*w*1.6+nx*w*.62,hy-uy*w*1.6+ny*w*.62]].map(p=>R1(p[0])+','+R1(p[1])).join(' ')+'"/>';
+ for(let i=0;i<3;i++){const b=w*2+i*w*.95,c=w*.45;s+='<polygon class="ar" points="'+[[hx-ux*b+nx*w*.62,hy-uy*b+ny*w*.62],[hx-nx*w*.62-ux*b,hy-ny*w*.62-uy*b],[hx-nx*w*.62-ux*(b+c),hy-ny*w*.62-uy*(b+c)],[hx+nx*w*.62-ux*(b+c),hy+ny*w*.62-uy*(b+c)]].map(p=>R1(p[0])+','+R1(p[1])).join(' ')+'"/>'}
+ return '<g class="'+(o.still?'pop':'pop')+'" style="--d:'+(o.d||0)+'s"><g class="nudge" style="--nx:'+R1(ux*5)+'px;--ny:'+R1(uy*5)+'px">'+s+'</g></g>'}
+function badge(x,y,ok,d){const c=ok?'okc':'noc';const m=ok?'M'+(x-5.5)+','+y+'l4,4l7.5,-8':'M'+(x-5)+','+(y-5)+'l10,10M'+(x+5)+','+(y-5)+'l-10,10';return POP(CI(x,y,11,c)+PA(m,'bm'),d)}
+function bubble(cx,cy,r,inner,d,c){const id='cb'+(++UID);return POP('<clipPath id="'+id+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'"/></clipPath>'+CI(cx,cy,r,'bbg')+'<g clip-path="url(#'+id+')">'+inner+'</g>'+CI(cx,cy,r,c||'bub'),d)}
+function lead(x1,y1,x2,y2,d){return FD(L(x1,y1,x2,y2,'lead'),d)}
+function num(x,y,n,d){return POP(CI(x,y,10,'nb')+T(x,y+4.5,n,'nbt'),d)}
+function tag(x,y,s,d,an){return FD(T(x,y,s,'tl',an||'middle'),d)}
+function xmark(x,y,d){return POP(RC(x-9,y-9,18,18,'xm')+T(x,y+5,'X','xmt'),d)}
+function ring(x,y,r,d){return '<g class="fd" style="--d:'+(d||0)+'s">'+CI(x,y,r,'ringc ring')+CI(x,y,r*.55,'ringd')+'</g>'}
+function flow(d,dl){return '<path class="wf" style="--d:'+(dl||0)+'s" d="'+d+'"/>'}
+/* værktøj (2D, tegnet om origo, peger mod +x) */
+function pencil(x,y,a){return G(RC(-46,-4,38,8,'acf')+PA('M-8,-4L4,0L-8,4Z','tool')+PA('M0,-1.4L4,0L0,1.4Z','inkf')+RC(-50,-4,4,8,'tool'),'translate('+x+','+y+') rotate('+a+')')}
+function screw(x,y,a,len){len=len||26;let s=RC(-len,-2.2,len,4.4,'mtlf')+PA('M-'+len+',-6L-'+len+',6L-'+(len+4)+',4L-'+(len+4)+',-4Z','mtlf');for(let i=4;i<len;i+=4)s+=L(-i,-2.2,-i-2,2.2,'thin');s+=PA('M0,-2.2L4,0L0,2.2Z','mtlf');return G(s,'translate('+x+','+y+') rotate('+a+')')}
+function bit(x,y,a){let s=RC(-70,-5,30,10,'tool',2)+RC(-40,-3,36,6,'mtlf');for(let i=-38;i<-6;i+=6)s+=L(i,-3,i+4,3,'thin');s+=PA('M-4,-3L2,0L-4,3Z','mtlf');return G(s,'translate('+x+','+y+') rotate('+a+')')}
+function knife(x,y,a){return G(RC(-52,-6,40,12,'acf',3)+PA('M-12,-6L10,-6L18,0L-12,6Z','mtlf')+L(-8,-2,8,-2,'thin'),'translate('+x+','+y+') rotate('+a+')')}
+function roller(x,y,a){return G(L(-40,0,-6,0,'tooll')+RC(-6,-14,12,28,'acf',4)+RC(-60,-4,22,8,'tool',3),'translate('+x+','+y+') rotate('+a+')')}
+function tube(x,y,a){return G(PA('M-34,-9L-4,-6L-4,6L-34,9Z','acf')+RC(-4,-4,8,8,'tool')+RC(4,-2,5,4,'tool'),'translate('+x+','+y+') rotate('+a+')')}
+function gun(x,y,a){return G(RC(-60,-6,44,12,'mtlf',2)+RC(-16,-3,16,6,'acf')+PA('M0,-1.5L10,0L0,1.5Z','acf')+PA('M-60,6L-66,26L-58,26L-52,6Z','tool')+L(-64,-2,-82,-2,'tooll'),'translate('+x+','+y+') rotate('+a+')')}
+function hook(x,y,a){return G(CI(-46,0,10,'tooll')+L(-36,0,0,0,'tooll')+L(0,0,0,7,'tooll'),'translate('+x+','+y+') rotate('+a+')')}
+function trowel(x,y,a){return G(PA('M-6,-14L10,-10L10,10L-6,14Z','tool')+L(-6,0,-34,0,'tooll')+RC(-50,-4,18,8,'acf',3),'translate('+x+','+y+') rotate('+a+')')}
+function wipe(x,y,a){return G(RC(-16,-11,32,22,'wipe',4)+L(-10,-4,10,-4,'thin')+L(-10,3,10,3,'thin'),'translate('+x+','+y+') rotate('+a+')')}
+function sander(x,y,a){return G(RC(-20,-8,40,16,'tool',3)+RC(-20,6,40,4,'acf'),'translate('+x+','+y+') rotate('+a+')')}
+function brush(x,y,a){return G(RC(-50,-4,30,8,'acf',3)+RC(-20,-6,10,12,'mtlf')+PA('M-10,-7L6,-8L6,8L-10,7Z','tool'),'translate('+x+','+y+') rotate('+a+')')}
+/* ===== Verden: vægramme, afløb, Wall Box ===== */
+const CX=580,STS=[0,360,755,1100],STB=[1355,1988],WBX=1400,WBW=588,WBZ=200,WBH=893;
+function stud(x,d,dl,anim){const dep=STS.indexOf(x)>-1?95:145,y=145-dep;const b=box(x,y,-150,45,dep,2450,'wood');return anim?A(b,{v:[0,0,900],d:dl}):b}
+function plate(anim){const b=box(0,50,-195,2033,95,45,'wood');return anim?A(b,{v:[0,0,-300],d:0}):b}
+function slab(){return box(-200,145,-250,2450,1050,55,'cnc')}
+function studsAll(anim,stag){let s='';[0,360,755,1100,1355,1988].forEach((x,i)=>s+=stud(x,0,(stag||0)*i,anim));return s}
+function bracesAll(){let s='';s+=box(405,50,2030,350,45,145,'wood');[1045,1120,1275,1350].forEach(z=>s+=box(405,100,z,350,45,45,'wood'));s+=box(405,100,0,350,45,90,'wood');return s}
+function drainUnit(x0,y0,z0,o){o=o||{};let s='';const L1=780,D=184;
+ s+=box(x0,y0,z0-110,L1,D-40,110,'mtl');
+ s+=poly([[x0-10,y0,z0],[x0+L1+10,y0,z0],[x0+L1+10,y0+D,z0],[x0-10,y0+D,z0]],'mtlt');
+ s+=poly([[x0+40,y0+40,z0+1],[x0+L1-40,y0+40,z0+1],[x0+L1-40,y0+D-40,z0+1],[x0+40,y0+D-40,z0+1]],o.cover?'cov':'mtlin');
+ s+=poly([[x0-10,y0,z0],[x0+L1+10,y0,z0],[x0+L1+10,y0,z0+60],[x0-10,y0,z0+60]],'mtlu');
+ if(!o.cover){for(let i=60;i<L1-40;i+=40)s+=pl([[x0+i,y0+50,z0+1],[x0+i,y0+D-50,z0+1]],'thin')}
+ return s}
+function wallBox(x0,y0,z0,o){o=o||{};let s='';
+ s+=box(x0,y0,z0,WBW,148,WBH,'mtl');
+ const yf=y0+148;
+ s+=poly([[x0+55,yf,z0+70],[x0+WBW-55,yf,z0+70],[x0+WBW-55,yf,z0+WBH-70],[x0+55,yf,z0+WBH-70]],o.open?'dkf':'door');
+ return s}
+/* ===== SCENER ===== */
+const SC={};
+SC.overview=function(c){cam(.068,1200,500,1000,205,150);let s='';
+ s+=poly([[0,0,0],[2600,0,0],[2600,1700,0],[0,1700,0]],'flr');
+ for(let i=300;i<2600;i+=300)s+=pl([[i,0,0],[i,1700,0]],'grid');for(let j=300;j<1700;j+=300)s+=pl([[0,j,0],[2600,j,0]],'grid');
+ s+=poly([[0,0,0],[2600,0,0],[2600,0,2500],[0,0,2500]],'wal');
+ s+=poly([[0,0,0],[0,1700,0],[0,1700,2500],[0,0,2500]],'wal2');
+ for(let i=300;i<2600;i+=300)s+=pl([[i,0,0],[i,0,2500]],'grid');for(let z=300;z<2500;z+=300)s+=pl([[0,0,z],[2600,0,z]],'grid');
+ s+=FD(drainUnit(CX-390,0,0,{}),.2);
+ s+=FD(poly([[1650,2,260],[2238,2,260],[2238,2,1153],[1650,2,1153]],'door')+poly([[1680,3,290],[2208,3,290],[2208,3,1123],[1680,3,1123]],'grid'),.5);
+ s+=FD(pipe([[CX,0,2150],[CX,575,2150]],3,'pim')+ell([CX,575,2135],125,'xy','headc'),.8);
+ s+=FD(ell([CX,1,1450],45,'xz','dial'),1.1);
+ s+=FD(pipe([[CX-150,8,1060],[CX-150,8,1140]],5,'pim')+pipe([[CX+150,8,1060],[CX+150,8,1500]],3,'pim')+'<path class="hose" d="M'+q(CX-150,10,1060)+'C'+q(CX-150,10,350)+' '+q(CX+150,10,350)+' '+q(CX+150,10,1060)+'"/>',1.3);
+ const lp=[[q(CX,575,2150),1,'1',-60,-14],[q(CX,1,1450),2,'2',-62,0],[q(CX+150,8,1300),3,'3',58,-20],[q(1944,2,900),4,'4',62,-30],[q(CX+300,90,0),5,'5',40,40]];
+ lp.forEach((p,i)=>{const a=p[0].split(',').map(Number);s+=lead(a[0],a[1],a[0]+p[3],a[1]+p[4],1.6+i*.25)+num(a[0]+p[3],a[1]+p[4],p[2],1.6+i*.25)});
+ return s};
+SC.reqs=function(){let s='';const fl=244;
+ s+=RC(20,fl,360,22,'hatch')+L(20,fl,380,fl,'lnb');
+ s+=RC(80,fl-6,110,6,'mtlf')+PA('M118,'+fl+'v14h34v-14','ln');
+ s+=L(110,24,110,52,'lnb')+RC(80,52,60,7,'mtlf');
+ s+=FD(L(140,59,372,59,'dl'),.3);
+ s+=A(RC(262,96,96,112,'wbf')+RC(274,108,72,88,'door'),{s:[0,-30],d:.1});
+ s+=dim(310,59,310,96,'',{d:.5})+num(330,78,'A',.6);
+ s+=dim(372,208,372,fl,'',{d:.8})+num(356,226,'B',.9);
+ s+=DR('M274,208 C274,232 220,236 166,240','pipeC',1.1)+flow('M274,208 C274,232 220,236 166,240',1.9);
+ s+=num(222,206,'C',1.3);
+ s+=bubble(70,130,50,RC(20,80,44,100,'hatch')+RC(64,80,6,100,'acf')+RC(70,80,6,100,'gl')+RC(76,80,8,100,'mtlf'),1.6)+num(112,96,'D',1.8)+tag(70,200,'max. 15 mm',1.9);
+ return s};
+SC.spec=function(){let s='';const bars=[['10 A',6],['13 A',8],['16 A',12]],pr=[['2 bar',7.5],['3 bar',9.5],['4 bar',11]];
+ s+=T(20,34,'Sikring → l/min','tl','start');
+ bars.forEach((b,i)=>{const y=50+i*34;s+=T(20,y+16,b[0],'t','start')+'<rect class="bar grow" style="--d:'+(.2+i*.2)+'s" x="70" y="'+y+'" width="'+(b[1]*24)+'" height="22" rx="3"/>'+FD(T(76+b[1]*24,y+16,(b[1]+'').replace('.',','),'tl','start'),.6+i*.2)});
+ s+=T(20,178,'Tryk → l/min','tl','start');
+ pr.forEach((b,i)=>{const y=194+i*34;s+=T(20,y+16,b[0],'t','start')+'<rect class="barw grow" style="--d:'+(1+i*.2)+'s" x="70" y="'+y+'" width="'+(b[1]*24)+'" height="22" rx="3"/>'+FD(T(76+b[1]*24,y+16,(b[1]+'').replace('.',','),'tl','start'),1.4+i*.2)});
+ return s};
+SC.recirc=function(){let s='';
+ s+=PA('M20,200L330,214L330,240L20,240Z','scr');s+=PA('M20,200L330,214','lnb');
+ for(let i=0;i<6;i++)s+=L(20+i*52,201+i*2.35,20+i*52,196+i*2.35,'thin');
+ s+=RC(330,206,50,8,'mtlf')+PA('M340,214v20h30v-20','ln');
+ s+=PA('M40,226 q12,-10 24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0','heat dr',0);
+ s+=FD(T(180,262,'Gulvvarme tæt på afløbet','tl'),.8);
+ s+=L(30,40,30,200,'glass')+L(36,40,36,200,'glass');s+=tag(64,60,'Lukket zone',1.1,'start');
+ s+='<g class="roll"><circle class="drop" cx="0" cy="0" r="6"/></g>';
+ s+=dim(60,178,330,190,'20 mm/m',{d:.4,lo:-14});return s};
+SC.thirdparty=function(){let s='';
+ s+=CI(200,190,34,'mtlf')+CI(200,190,22,'ln')+L(200,190,200,170,'lnb');
+ s+=pipe2('M200,156 L200,70',10,'pim')+pipe2('M234,190 L330,190',10,'pim');
+ s+=flow('M200,150 L200,52',.4)+flow('M240,190 L352,190',.4);
+ s+=POP(PA('M200,36 q-6,10 0,14 q6,-4 0,-14','dropf'),.8)+POP(PA('M362,190 q10,-6 14,0 q-4,6 -14,0','dropf'),.9);
+ s+=tag(200,250,'Midterstilling: vand ud af begge udløb',.6);
+ s+=badge(270,120,true,1.2);return s};
+SC.seal=function(){let s='';
+ const wall=(ox,solid)=>RC(ox-60,40,44,220,solid?'cnc2':'woodf')+RC(ox-16,40,8,220,'acf')+RC(ox-8,40,10,220,'gl')+RC(ox+2,40,18,220,'tilef');
+ const lab=(ox,d)=>{let g='';const cx=[ox-38,ox-12,ox-3,ox+11],lx=[ox-54,ox-30,ox-6,ox+18];['A','B','C','D'].forEach((l,i)=>{g+=lead(lx[i],34,cx[i],84,d+i*.08)+tag(lx[i],28,l,d+i*.08)});return g};
+ s+=bubble(105,160,80,wall(105,false)+FD(bit(129,122,180),.9)+FD(gun(129,180,180),1.5),.1)+num(146,104,'1',.9)+num(146,162,'2',1.5);
+ s+=bubble(295,160,80,wall(295,true)+FD(bit(319,108,180),.9)+FD(gun(319,142,180),1.5)+FD(RC(320,172,26,8,'plug'),2.1)+FD(gun(319,206,180),2.7),.2)+num(338,94,'1',.9)+num(342,128,'2',1.5)+num(342,162,'3',2.1)+num(342,196,'4',2.7);
+ s+=lab(105,.5)+lab(295,.6);
+ s+=T(105,262,'Træ','tl')+T(295,262,'Massiv','tl');return s};
+SC.parts=function(){cam(.24,600,300,200,200,160);let s='';
+ s+=A(poly([[200,200,520],[1000,200,520],[1000,420,520],[200,420,520]],'memf')+poly([[300,260,521],[900,260,521],[900,360,521],[300,360,521]],'bbg'),{v:[0,0,200],d:.1})+num(P(200,200,520)[0]-14,P(200,200,520)[1],'1',.9);
+ s+=A(box(220,240,360,760,140,14,'mtl'),{v:[0,0,160],d:.3})+num(P(220,240,374)[0]-16,P(220,240,374)[1],'2',1.1);
+ s+=A(drainUnit(210,230,170,{}),{v:[0,0,100],d:.5})+num(P(200,230,170)[0]-18,P(200,230,170)[1],'3',1.3);
+ s+=A(box(520,280,-80,200,90,70,'mtl')+ell([620,325,-80],36,'xy','ln'),{v:[0,0,-80],d:.7})+num(P(500,280,-40)[0]-16,P(500,280,-40)[1],'4',1.5);
+ s+=A(G(RC(0,0,46,56,'bag',4)+L(10,14,36,14,'thin')+L(10,24,30,24,'thin')+L(10,34,34,34,'thin'),'translate(318,190)'),{s:[40,0],d:.9})+num(372,190,'5',1.7);
+ return s};
+SC.dims=function(){let s='';const X=262,c=170;
+ s+=L(40,X,360,X,'dl')+xmark(372,X,.1);
+ s+=RC(110,X-4,120,8,'mtlf');
+ s+=L(c,20,c,X,'cl');s+=RC(c-34,16,68,6,'mtlf');
+ s+=POP(CI(c,92,9,'dialf'),.3);
+ s+=POP(RC(c-46,128,12,22,'mtlf'),.4)+POP(RC(c+34,110,10,40,'mtlf'),.45);
+ s+='<path class="hose" d="M'+(c-40)+',150 C'+(c-40)+',250 '+(c+40)+',250 '+(c+40)+',150"/>';
+ s+=dim(300,X,300,92,'1450 mm',{d:.6,lo:10,an:'start'});s+=FD(L(c+9,92,300,92,'dl'),.6);
+ s+=dim(70,X,70,150,'1100 mm',{d:.9,lo:-10,an:'end'});s+=FD(L(70,150,c-46,150,'dl'),.9);
+ s+=dim(c-40,176,c,176,'150',{d:1.2,lo:-10})+dim(c,176,c+40,176,'150',{d:1.3,lo:-10});
+ s+=tag(c-62,134,'Omskifter',1.5,'end')+tag(c+52,134,'Holder',1.5,'start')+tag(c+16,96,'Control Dial',1.5,'start');
+ return s};
+SC.audiodim=function(){let s='';
+ s+=A(RC(60,90,220,160,'mtlf',3)+CI(170,170,26,'ln')+CI(170,170,8,'inkf'),{s:[0,20],d:.1});
+ s+=dim(60,80,280,80,'440 mm',{d:.5,lo:-10})+dim(50,90,50,250,'320 mm',{d:.7,lo:-28});
+ s+=A(RC(320,90,28,160,'mtlf'),{s:[20,0],d:.3})+dim(320,80,348,80,'55',{d:.9,lo:-10});
+ return s};
+/* --- 1 Forbered bruseområdet --- */
+SC.frameBox=function(){cam(.12,1600,100,700,200,165);let s='';s+=plate(false);
+ [1100,1355,1988].forEach((x,i)=>s+=stud(x,0,.15+i*.25,true));
+ const a=P(1400,145,1300),b=P(1988,145,1300);s+=dim(a[0],a[1],b[0],b[1],'588 mm',{d:1,lo:-14});
+ const e=P(1988,0,1700),f=P(1988,145,1700);s+=dim(e[0],e[1],f[0],f[1],'145 mm',{d:1.3,lo:-16,an:'start'});
+ s+=FD(poly([[1400,145,200],[1988,145,200],[1988,145,1093],[1400,145,1093]],'ghost'),1.6);const g=P(1694,145,640);s+=tag(g[0],g[1],'Wall Box',1.8);
+ return s};
+SC.frameWall=function(){cam(.082,1000,100,1000,200,150);let s='';s+=plate(true);s+=studsAll(true,.18);
+ const e=P(360,50,2250),f=P(360,145,2250);s+=dim(e[0],e[1],f[0],f[1],'95 mm',{d:1.4,lo:-16});
+ const g=P(1355,0,2250),h=P(1355,145,2250);s+=dim(g[0],g[1],h[0],h[1],'145 mm',{d:1.6,lo:-16});
+ const k=P(560,145,300);s+=tag(k[0],k[1],'Bruseområde',1.8);const m=P(1694,145,300);s+=tag(m[0],m[1],'Wall Box',1.9);return s};
+SC.markX=function(){cam(.2,560,145,100,200,140);let s='';s+=plate(false);[0,360,755,1100].forEach(x=>s+=stud(x));
+ s+=poly([[-200,145,-150],[1300,145,-150],[1300,900,-150],[-200,900,-150]],'flr');
+ s+=FD(pl([[190,145,0],[970,145,0],[970,329,0],[190,329,0],[190,145,0]],'ghostl'),.2);
+ const a=P(-100,146,0),b=P(1250,146,0);
+ s+=DR('M'+R1(a[0])+','+R1(a[1])+'L'+R1(b[0])+','+R1(b[1]),'xline',.4);
+ s+='<g class="pmove" style="--x1:'+R1(a[0])+'px;--y1:'+R1(a[1])+'px;--x2:'+R1(b[0])+'px;--y2:'+R1(b[1])+'px">'+pencil(0,0,-150)+'</g>';
+ s+=xmark(b[0]+16,b[1]-4,1.5);return s};
+SC.braces=function(){cam(.1,580,100,1180,165,150);let s='';[360,755].forEach(x=>s+=stud(x));
+ s+=A(box(405,50,2030,350,45,145,'acc'),{v:[0,600,0],d:.2});
+ [1045,1120,1275,1350].forEach((z,i)=>s+=A(box(405,100,z,350,45,45,'acc'),{v:[0,600,0],d:.5+i*.15}));
+ s+=A(box(405,100,0,350,45,90,'acc'),{v:[0,600,0],d:1.2});
+ const x0=P(300,145,0),x1=P(300,145,1045),t1=P(300,145,2030);
+ s+=dim(x0[0],x0[1],x1[0],x1[1],'1045',{d:1.5,lo:-12,an:'end'});
+ s+=dim(x0[0]-26,x0[1],t1[0]-26,t1[1],'1900–2300',{d:1.7,lo:-12,an:'end'});
+ const xm=P(300,145,0);s+=xmark(xm[0]-16,xm[1]+20,.1);
+ const k=.34,bz=z=>228-(z-1045)*k;let g='';
+ g+=RC(262,bz(1045)-45*k,68,45*k,'acf')+RC(262,bz(1120)-45*k,68,45*k,'acf')+RC(262,bz(1275)-45*k,68,45*k,'acf')+RC(262,bz(1350)-45*k,68,45*k,'acf');
+ g+=dim(340,bz(1045),340,bz(1165),'120',{d:0,lo:8,an:'start'})+dim(340,bz(1165),340,bz(1275),'110',{d:0,lo:8,an:'start'})+dim(340,bz(1275),340,bz(1395),'120',{d:0,lo:8,an:'start'});
+ s+=bubble(318,176,74,g,2);
+ s+=bubble(330,44,34,RC(306,10,28,80,'woodf')+RC(306,32,13,24,'acf')+L(334,10,334,90,'lnb')+dim(319,26,334,26,'50',{d:0,lo:-8}),2.4);
+ const p1=P(755,145,1200);s+=lead(p1[0]+4,p1[1],250,176,2);return s};
+SC.drill=function(c){cam(.17,1100,100,700,200,150);let s='';[755,1100,1355].forEach(x=>s+=stud(x));
+ const hz=c.o.audio?[60,1100,1450,1800]:[60,1100,1450];
+ hz.forEach((z,i)=>{s+=FD(ell([800,97,z],22,'yz','hole')+ell([1145,97,z],22,'yz','hole')+ell([1400,72,z],26,'yz','hole'),.9+i*.3)});
+ const p=P(1600,97,1450);s+=A(bit(p[0],p[1],-150),{s:[50,-30],d:.2});
+ if(c.o.audio){const a=P(1145,97,1800);s+=tag(a[0]+30,a[1]-14,'Audio',2)}
+ return s};
+SC.cladding=function(){let s='';const X=150,cx=200;
+ s+=L(30,X,370,X,'dl')+xmark(18,X,.1);
+ s+=A(RC(40,X-40,320,80,'brdf'),{s:[0,40],d:.2});
+ s+=DR('M'+(cx+15)+','+(X+30)+'a15,15 0 1,0 -30,0a15,15 0 1,0 30,0','hcut',.8);
+ s+=FD(L(cx,X+30,cx,X+80,'cl'),1);
+ s+=dim(40,X+70,cx,X+70,'Z',{d:1.1,lo:14})+dim(cx,X+70,360,X+70,'Z',{d:1.2,lo:14});
+ s+=dim(cx-15,X-52,cx+15,X-52,'Ø75 mm',{d:1.4,lo:-12});
+ s+=dim(300,X,300,X+30,'30 mm',{d:1.6,lo:-28});s+=FD(L(cx+15,X+30,300,X+30,'dl'),1.6);
+ return s};
+/* --- 2 Monter afløb --- */
+SC.drainHook=function(){cam(.3,580,250,-60,200,130);let s='';
+ s+=A(box(480,280,-300,200,90,70,'mtl')+ell([580,325,-300],36,'xy','ln'),{v:[0,0,-140],d:.3});
+ s+=A(G(RC(-14,-26,28,34,'acf',4),'translate('+P(580,325,-330)[0]+','+P(580,325,-330)[1]+')'),{s:[0,40],d:1});
+ s+=drainUnit(190,240,0,{});
+ s+=A(poly([[230,280,4],[930,280,4],[930,384,4],[230,384,4]],'cov'),{v:[0,-300,250],d:1.6});
+ const h1=P(500,300,-120),h2=P(660,300,-120);s+=tag(h1[0]-30,h1[1]+30,'Kroge ×2',.8);s+=ring(h1[0],h1[1],12,.8)+ring(h2[0],h2[1],12,.8);
+ return s};
+SC.drainScrew=function(){cam(.19,580,150,0,195,140);let s='';[360,755].forEach(x=>s+=stud(x));s+=box(405,100,0,350,45,90,'wood');
+ s+=poly([[-100,145,-150],[1250,145,-150],[1250,800,-150],[-100,800,-150]],'flr');
+ s+=drainUnit(190,145,0,{cover:true});
+ for(let i=0;i<7;i++){const x=230+i*120,p=P(x,146,30);s+=A(screw(p[0],p[1],-150,22),{v:[0,350,0],d:.3+i*.18})}
+ const a=P(190,145,0),b=P(CX,145,0),c2=P(970,145,0);s+=xmark(P(1100,146,0)[0]+10,P(1100,146,0)[1],1.7);
+ s+=FD(pl([[CX,145,0],[CX,145,800]],'cl'),1.6);s+=tag(b[0],b[1]-90,'Z = Z',1.8);return s};
+SC.sewer=function(){let s='';
+ const pan=(ox,ok)=>{let g='';g+=L(ox,120,ox+170,120,'lnb')+RC(ox,120,170,14,'hatch');g+=RC(ox+100,112,60,8,'mtlf')+RC(ox+118,120,24,26,'mtlf');
+  if(ok){g+=pipe2('M'+(ox+130)+',146 L'+(ox+130)+',160 L'+(ox+60)+',172 Q'+(ox+30)+',176 '+(ox+26)+',200 L'+(ox+24)+',250',14,'pim');g+=flow('M'+(ox+130)+',146 L'+(ox+130)+',160 L'+(ox+60)+',172 Q'+(ox+30)+',176 '+(ox+26)+',200 L'+(ox+24)+',250',.6)}
+  else{g+=pipe2('M'+(ox+130)+',146 L'+(ox+130)+',160 L'+(ox+26)+',160 L'+(ox+26)+',250',14,'pim')}
+  return g};
+ s+=bubble(105,160,92,pan(10,true),.1)+badge(170,236,true,.8);
+ s+=bubble(300,160,92,pan(205,false),.3)+badge(365,236,false,1);
+ s+=tag(105,48,'2 × 45°',.6)+tag(300,48,'90°',.8);return s};
+function wallLow(pipeStr){let s='';s+=poly([[-100,145,-150],[1500,145,-150],[1500,800,-150],[-100,800,-150]],'flr');s+=plate(false);s+=(pipeStr||'');[360,755,1100,1355].forEach(x=>s+=stud(x));s+=box(405,100,0,350,45,90,'wood');return s}
+const PIPEP=[[580,240,-60],[580,120,-60],[640,97,-40],[1250,97,40],[1360,97,110],[1470,72,190]];
+SC.pipeBack=function(){cam(.17,900,150,40,200,150);const d='M'+PIPEP.map(p=>q(p[0],p[1],p[2])).join('L');let s=wallLow(DR(d,'pipeC',.4));
+ s+=drainUnit(190,145,0,{cover:true});
+ const t=P(580,300,-60);s+=A(tube(t[0]+40,t[1]+30,-30),{s:[30,20],d:1.4})+POP(PA('M'+R1(t[0]+8)+','+R1(t[1]+16)+'q-3,6 0,8q3,-2 0,-8','dropf'),1.9);
+ const m=P(1220,97,300),n=P(900,97,250);s+=arrow(m[0],m[1],n[0],n[1],{d:2.2,w:5})+tag((m[0]+n[0])/2+6,(m[1]+n[1])/2-16,'Fald mod afløbet',2.3);return s};
+SC.pipeFix=function(){cam(.17,900,150,40,200,150);let s=wallLow(pipe(PIPEP,9,'pim'));s+=drainUnit(190,145,0,{cover:true});
+ [[640,110,-50],[1000,97,10],[1250,97,40]].forEach((p,i)=>{const a=P(p[0],p[1],p[2]);s+=POP(PA('M'+R1(a[0]-7)+','+R1(a[1]+6)+'q7,-16 14,0','clamp'),.4+i*.3)+ring(a[0],a[1],12,.4+i*.3)});
+ return s};
+SC.leak=function(){cam(.17,900,150,40,200,150);const rev=PIPEP.slice().reverse();let s=wallLow(pipe(PIPEP,9,'pim')+flow('M'+rev.map(p=>q(p[0],p[1],p[2])).join('L'),.3));s+=drainUnit(190,145,0,{cover:true});
+ [[580,240,-60],[640,97,-40]].forEach((p,i)=>{const a=P(p[0],p[1],p[2]);s+=ring(a[0],a[1],16,1+i*.4)});
+ const b=P(1250,145,400);s+=badge(b[0],b[1],true,2.2);return s};
+
+/* --- 3 Rør til lækageindikation --- */
+SC.lkBend=function(){cam(.34,1180,100,60,200,150);let s='';
+ s+=poly([[900,145,-150],[1500,145,-150],[1500,700,-150],[900,700,-150]],'flr');
+ [1100,1355].forEach(x=>s+=stud(x));
+ const X1=P(950,146,0),X2=P(1400,146,0);s+=L(X1[0],X1[1],X2[0],X2[1],'xline');s+=xmark(X1[0]-14,X1[1]-4,.1);
+ s+=A(box(1145,70,80,70,60,70,'acc')+pipe([[1180,130,115],[1180,260,115]],9,'pim'),{v:[300,0,0],d:.3});
+ const s1=P(1215,85,140),s2=P(1215,115,95);s+=A(screw(s1[0],s1[1],-30,18),{v:[200,0,0],d:1})+A(screw(s2[0],s2[1],-30,18),{v:[200,0,0],d:1.2});
+ const a=P(1180,260,0),b=P(1180,260,115);s+=dim(a[0],a[1],b[0],b[1],'min. 60 mm',{d:1.5,lo:44});
+ return s};
+SC.lkPipe=function(){let s='';
+ s+=PA('M120,60 L180,60 L180,150 Q180,200 230,200 L330,200 L330,250 L230,250 Q130,250 130,150 L130,60Z','mtlf')+PA('M135,60L175,60L175,150','thin');
+ s+=A(RC(137,-10,36,150,'pim2'),{s:[0,-40],d:.3})+arrow(155,10,155,40,{d:.2,w:6});
+ s+=dim(195,60,195,80,'ca. 20 mm',{d:1.2,lo:-38,an:'start'});s+=FD(L(137,80,200,80,'dl'),1.2);
+ s+=tag(250,140,'I bund',1.4,'start');return s};
+SC.lkRun=function(){cam(.12,1300,100,500,200,150);let s='';
+ s+=poly([[800,145,-150],[2200,145,-150],[2200,700,-150],[800,700,-150]],'flr');
+ [1100,1355,1988].forEach(x=>s+=stud(x));
+ s+=FD(poly([[1400,145,200],[1988,145,200],[1988,145,1093],[1400,145,1093]],'ghost'),.1);
+ s+=box(1145,70,80,70,60,70,'acc');
+ s+=DR('M'+[[1180,90,150],[1180,90,180],[1300,90,195],[1450,90,200]].map(p=>q(p[0],p[1],p[2])).join('L'),'pipeT',.4);
+ return s};
+/* --- 4 Brusehoved og omskifter --- */
+function bay(k,cz){cam(k,950,100,cz,200,150);let s='';[360,755,1100,1355,1988].forEach(x=>s+=stud(x));s+=bracesAll();return s}
+SC.pexRun=function(){cam(.1,1050,100,1050,200,150);let s='';
+ const r1=[[1560,90,1093],[1560,90,1125],[CX-150,90,1125],[CX-150,150,1125]],r2=[[1600,110,1093],[1600,110,1165],[CX-150,110,1165],[CX-150,160,1165]];
+ s+=DR('M'+r1.map(p=>q(p[0],p[1],p[2])).join('L'),'cor',.3)+DR('M'+r2.map(p=>q(p[0],p[1],p[2])).join('L'),'cor',.6);
+ [360,755,1100,1355,1988].forEach(x=>s+=stud(x));s+=bracesAll();
+ s+=FD(poly([[1400,145,200],[1988,145,200],[1988,145,1093],[1400,145,1093]],'ghost'),.1);
+ const t=P(CX-150,150,1150);s+=ring(t[0],t[1],14,1.6);const w=P(1694,145,640);s+=tag(w[0],w[1],'Core / Wall Box',.4);return s};
+SC.pexElbow=function(){let s='';
+ s+=PA('M70,120 h70 a20,20 0 0 1 20,20 v90 h-40 v-70 h-50z','mtlf');s+=RC(54,116,16,48,'mtlf');
+ s+=A(RC(160,128,150,24,'pex')+L(160,128,160,152,'thin'),{s:[60,0],d:.3});
+ s+=dim(160,104,310,104,'min. 100 mm',{d:1.1,lo:-10});s+=FD(L(160,104,160,128,'dl')+L(310,104,310,128,'dl'),1.1);
+ s+=arrow(360,140,326,140,{d:.2,w:6});return s};
+SC.plate=function(){let s='';
+ s+=A(RC(100,40,100,220,'mtlf',10)+CI(120,60,4,'ln')+CI(180,240,4,'ln'),{s:[0,20],d:.1});
+ s+=POP(CI(150,110,22,'pex')+CI(150,110,10,'ln'),.6)+POP(CI(150,190,22,'pex')+CI(150,190,10,'ln'),.9);
+ s+=lead(172,110,226,96,1.2)+tag(232,92,'Fra Core',1.3,'start')+tag(232,110,'øverste indløb',1.35,'start');
+ s+=lead(172,190,226,206,1.5)+tag(232,204,'Til brusehoved',1.6,'start')+tag(232,222,'nederste indløb',1.65,'start');
+ return s};
+function elev(o){o=o||{};let s='';const X=272,k=.13,c=170,Y=z=>X-z*k;
+ s+=L(20,X,380,X,'dl')+xmark(370,X-14,.05);
+ [1045,1120,1275,1350].forEach(z=>s+=RC(c-80,Y(z+45),160,45*k,'woodf'));
+ s+=L(c-86,10,c-86,X,'lnb')+L(c+86,10,c+86,X,'lnb');
+ s+=L(c,10,c,X,'cl');return {s:s,Y:Y,c:c,X:X}}
+SC.bracket=function(){const e=elev();let s=e.s;const y=e.Y(1125),bx=e.c-45;
+ s+=A(RC(bx-14,y-22,28,44,'mtlf',3)+CI(bx,y-10,5,'ln')+CI(bx,y+10,5,'ln'),{s:[0,-30],d:.2});
+ s+=A(screw(bx+44,y-14,180,16),{s:[30,0],d:.8})+A(screw(bx+44,y+14,180,16),{s:[30,0],d:1});
+ s+=dim(300,e.X,300,y,'1125 mm',{d:1.2,lo:8,an:'start'});s+=FD(L(bx+14,y,300,y,'dl'),1.2);
+ s+=dim(bx,y+44,e.c,y+44,'150 mm',{d:1.5,lo:14});s+=FD(L(bx,y+22,bx,y+48,'dl'),1.5);return s};
+SC.dialBracket=function(){const e=elev();let s=e.s;const y=e.Y(1125),bx=e.c-45,yd=e.Y(1450);
+ s+=RC(bx-14,y-22,28,44,'mtlf',3);
+ s+=A(RC(e.c-14,yd-20,28,40,'mtlf',3)+CI(e.c,yd,8,'dialf'),{s:[0,-30],d:.2});
+ s+=DR('M'+(e.c+14)+','+yd+' L'+(e.c+50)+','+yd+' Q'+(e.c+70)+','+yd+' '+(e.c+80)+','+(yd+16)+' L'+(e.c+86)+','+(yd+40),'corT',.6);
+ s+=dim(300,e.X,300,yd,'1450 mm',{d:1,lo:8,an:'start'});s+=FD(L(e.c+14,yd,300,yd,'dl'),1);
+ s+=arrow(e.c,40,e.c,16,{d:1.4,w:5})+tag(e.c+14,30,'Lodret under brusehovedet',1.5,'start');return s};
+SC.holders=function(){let s='';
+ s+=RC(20,100,360,40,'woodf')+RC(20,190,360,40,'woodf');
+ s+=pipe2('M20,150 L380,150',12,'cor2')+pipe2('M20,176 L380,176',12,'cor2');
+ [80,200,320].forEach((x,i)=>{s+=POP(PA('M'+(x-11)+',184 L'+(x-11)+',146 Q'+x+',130 '+(x+11)+',146 L'+(x+11)+',184','clamp2'),.3+i*.3)});
+ s+=tag(200,268,'Holderrør RSK 188 21 50',1.3);return s};
+/* --- 5 Hovedbruser --- */
+SC.uniPush=function(){let s='';const X=284,k=.105,Y=z=>X-z*k,c=150;
+ s+=L(20,X,380,X,'dl')+xmark(370,X-14,.05);s+=L(c-80,6,c-80,X,'lnb')+L(c+80,6,c+80,X,'lnb');
+ s+=RC(c-74,Y(2300),148,(2300-1900)*k,'band');s+=RC(c-74,Y(2175),148,145*k,'woodf');
+ s+=A(RC(c-22,Y(2102)-22,44,44,'mtlf',4)+CI(c,Y(2102),10,'ln'),{s:[0,40],d:.3});
+ [[-16,-16],[16,-16],[-16,16],[16,16]].forEach((p,i)=>s+=POP(CI(c+p[0],Y(2102)+p[1],3,'inkf'),1+i*.15));
+ s+=dim(262,Y(1900),262,Y(2300),'1900–2300 mm',{d:.8,lo:8,an:'start'});s+=FD(L(c+74,Y(1900),262,Y(1900),'dl')+L(c+74,Y(2300),262,Y(2300),'dl'),.8);
+ s+=FD(L(262,Y(1900),262,X,'dl'),1)+tag(268,(Y(1900)+X)/2,'målt fra X',1.2,'start');
+ s+=tag(c,Y(1900)+22,'4 skruer forfra',1.4);return s};
+SC.oring=function(){let s='';
+ const v=(ox,ext)=>{let g='';g+=PA('M'+(ox-30)+',40 h60 v70 h-14 v40 h-32 v-40 h-14z','mtlf');g+=RC(ox-18,104,6,10,'oring')+RC(ox+12,104,6,10,'oring');
+  g+=A(RC(ox-12,112,24,110,'pim2')+(ext?RC(ox-15,112,30,16,'acf'):RC(ox-9,112,18,16,'acf')),{s:[0,40],d:.3});return g};
+ s+=v(120,true)+v(280,false);
+ s+=tag(120,256,'Udvendigt støtteomløb',.8)+tag(280,256,'Integreret støtteomløb',.9);
+ s+=tag(200,98,'O-ring',1.2)+lead(170,102,138,108,1.2)+lead(230,102,262,108,1.2);
+ s+=badge(170,190,true,1.5)+badge(330,190,true,1.6);return s};
+/* --- 6 Audio --- */
+function aud(){let s='';const Y=z=>280-(z-1300)*.26,c=200;s+=L(c-120,0,c-120,300,'lnb')+L(c+120,0,c+120,300,'lnb');
+ s+=RC(c-114,Y(2175),228,145*.26,'woodf');s+=RC(c-20,Y(2100)-18,40,36,'mtlf',4)+CI(c,Y(2100),8,'ln');s+=L(c,0,c,300,'cl');
+ s+=CI(c,Y(1450),9,'dialf');return {s:s,Y:Y,c:c}}
+SC.audioBattens=function(){const a=aud();let s=a.s,Y=a.Y;
+ s+=A(RC(a.c-104,Y(1900),18,320*.26,'acc2'),{s:[-20,0],d:.3})+A(RC(a.c+86,Y(1900),18,320*.26,'acc2'),{s:[20,0],d:.5});
+ s+=dim(40,Y(2100),40,Y(1900),'min. 200',{d:.9,lo:8,an:'start'})+dim(40,Y(1900),40,Y(1580),'320',{d:1.1,lo:8,an:'start'});
+ s+=FD(L(40,Y(2100),a.c-20,Y(2100),'dl')+L(40,Y(1900),a.c-104,Y(1900),'dl')+L(40,Y(1580),a.c-104,Y(1580),'dl'),.9);
+ s+=bubble(342,250,38,RC(318,212,22,80,'woodf')+L(340,212,340,292,'lnb')+RC(318,232,8,50,'acf')+dim(326,228,340,228,'55',{d:0,lo:-8}),1.4);return s};
+SC.audioFix=function(){const a=aud();let s=a.s,Y=a.Y;s+=RC(a.c-104,Y(1900),18,83,'acc2')+RC(a.c+86,Y(1900),18,83,'acc2');
+ s+=A(RC(a.c-110,Y(1900)+2,220,80,'mtlf',3)+CI(a.c,Y(1900)+42,18,'ln')+CI(a.c,Y(1900)+42,6,'inkf'),{s:[0,-50],d:.2});
+ [[-98,8],[-98,40],[-98,72],[98,8],[98,40],[98,72]].forEach((p,i)=>s+=POP(CI(a.c+p[0],Y(1900)+2+p[1],3.4,'inkf'),1+i*.12));
+ s+=tag(a.c,Y(1580)+22,'6 skruer',1.8);return s};
+SC.audioCable=function(){cam(.085,1100,100,1300,200,150);let s='';[360,755,1100,1355,1988].forEach(x=>s+=stud(x));
+ s+=box(405,30,1580,350,20,320,'mtl');
+ s+=FD(poly([[1400,145,200],[1988,145,200],[1988,145,1093],[1400,145,1093]],'ghost'),.1);
+ s+=DR('M'+[[580,40,1700],[580,80,1700],[1200,80,1500],[1700,80,1100]].map(p=>q(p[0],p[1],p[2])).join('L'),'cable',.4);
+ return s};
+/* --- 7 Wall Box --- */
+function wbFront(){let s='';s+=RC(110,30,180,250,'mtlf',2)+RC(122,46,156,214,'ln');return s}
+SC.door=function(){let s='';s+=RC(110,30,180,250,'dkf',2);
+ s+='<g class="swing" style="transform-origin:122px 150px">'+RC(122,46,156,214,'door')+'</g>';
+ s+=RC(110,30,180,250,'lno',2);
+ s+=RC(268,80,4,14,'inkf')+RC(268,210,4,14,'inkf');
+ s+='<g class="hookm">'+hook(0,0,180)+'</g>';
+ s+=arrow(300,150,350,150,{d:1.1,w:6});
+ s+=tag(200,296,'Krog i slidserne, træk lige ud',.4);return s};
+SC.inlet=function(c){let s='';const sel=c.S.inlet;
+ s+=PA('M60,40L110,70L110,230L60,280Z','wb3')+PA('M340,40L290,70L290,230L340,280Z','wb3')+PA('M60,280L110,230L290,230L340,280Z','wb2')+RC(110,70,180,160,'wb1');
+ s+=RC(60,40,280,240,'lno');
+ const H={back:[200,180,'c'],left:[85,205,'l'],right:[315,205,'r'],bottom:[200,256,'b']};
+ for(const k in H){const h=H[k],on=k===sel;let sh=h[2]==='c'?'<circle class="'+(on?'hon':'hof')+'" cx="200" cy="180" r="18"/>':h[2]==='b'?'<ellipse class="'+(on?'hon':'hof')+'" cx="200" cy="256" rx="26" ry="8"/>':'<ellipse class="'+(on?'hon':'hof')+'" cx="'+h[0]+'" cy="'+h[1]+'" rx="8" ry="20"/>';
+  s+='<g class="tap" data-act="inlet:'+k+'" role="button" tabindex="0" aria-label="'+k+'">'+sh+'<circle cx="'+h[0]+'" cy="'+h[1]+'" r="26" fill="transparent"/></g>'}
+ const h=H[sel];
+ if(sel!=='bottom'){s+=A(CI(0,0,14,'knock'),{s:[h[0],h[1]],d:.2,c:'kout'});s+=POP('<ellipse class="plug" cx="200" cy="256" rx="22" ry="6"/>',.6)+tag(200,294,'Proppen bliver i bundhullet',.8)}
+ else s+=tag(200,294,'Bundindløb: ingen tætning nødvendig',.4);
+ s+=ring(h[0],h[1],22,.1);return s};
+SC.grommet=function(c){let s='';const sel=c.S.inlet;
+ const g=(ox,out,ok)=>{let t='';t+=RC(ox-4,70,8,150,'mtlf');
+  t+=out?PA('M'+(ox+4)+',118 L'+(ox+40)+',126 L'+(ox+40)+',164 L'+(ox+4)+',172Z','grom'):PA('M'+(ox-4)+',118 L'+(ox-40)+',126 L'+(ox-40)+',164 L'+(ox-4)+',172Z','grom');
+  t+=T(ox-24,90,'Inde','tsm')+T(ox+26,90,'Ude','tsm')+T(ox,246,out?'Udad':'Indad','tl')+badge(ox,44,ok,.6);return t};
+ if(sel==='bottom'){s+=tag(200,140,'Bundindløb valgt',.1)+tag(200,164,'Gennemføringstætning bruges ikke',.2);return s}
+ s+=g(110,true,true)+g(290,false,sel!=='left');
+ s+=tag(200,280,sel==='left'?'Venstre hul: kun udad':'Bag- eller højre hul: begge veje',.8);return s};
+SC.boxIn=function(){cam(.17,1694,100,650,200,150);let s='';[1355,1988].forEach(x=>s+=stud(x));
+ s+=box(1100,145,-150,255,13,1500,'brd')+box(2033,145,-150,200,13,1500,'brd');
+ s+=A(wallBox(WBX,10,WBZ,{}),{v:[0,700,0],d:.3});
+ const e=P(1988,158,900);s+=ring(e[0],e[1],14,1.5)+tag(e[0]+20,e[1]-20,'Flugter',1.6,'start');return s};
+/* --- 8 Rør og tilslutninger --- */
+SC.lkConnect=function(){let s='';s+=RC(80,20,240,90,'mtlf')+L(80,110,320,110,'lnb');
+ s+=RC(186,110,28,22,'mtlf');
+ s+=A(PA('M184,170 L216,170 L212,190 L188,190Z M182,150 L218,150 L214,170 L186,170Z','grom'),{s:[0,30],d:.2});
+ s+=A(RC(190,190,20,100,'pim2'),{s:[0,40],d:.5})+arrow(250,260,250,220,{d:.6,w:6});return s};
+function cone(cx,y0){let s='';const st=[[70,y0],[56,y0+26],[44,y0+50],[34,y0+74],[24,y0+98]];
+ for(let i=0;i<st.length-1;i++){s+=PA('M'+(cx-st[i][0])+','+st[i][1]+' L'+(cx+st[i][0])+','+st[i][1]+' L'+(cx+st[i+1][0])+','+st[i+1][1]+' L'+(cx-st[i+1][0])+','+st[i+1][1]+'Z','grom')}
+ return s}
+SC.cone50=function(){let s='';s+=cone(150,50);
+ s+='<g class="fall">'+PA('M106,124L194,124L184,148L116,148Z','grom')+'</g>';
+ s+=A(knife(270,124,180),{s:[40,0],d:.2})+L(80,124,230,124,'cutl');s+=tag(250,96,'Skær til Ø50 mm',.6,'start');
+ s+=tag(150,250,'Keglen passer så tæt om 50 mm-røret',.9);return s};
+SC.pipeIn=function(){let s='';s+=RC(200,30,12,240,'mtlf');s+=T(140,40,'Ude','tl')+T(270,40,'I boksen','tl');
+ s+=PA('M186,110L200,104L200,196L186,190Z','grom');
+ s+=A(RC(40,124,212,52,'pim2'),{s:[-60,0],d:.2})+arrow(30,150,60,150,{d:.1,w:6});
+ s+=dim(212,206,227,206,'min. 10',{d:1,lo:16})+dim(212,236,242,236,'max. 20',{d:1.2,lo:16});
+ s+=FD(L(227,176,227,206,'dl')+L(242,176,242,236,'dl'),1);return s};
+SC.cones=function(){let s='';s+=cone(130,50);
+ const lab=[['Ø32 mm',76],['Ø25 mm',100],['Ø16–20 mm',124],['Ø12 mm',148]];
+ lab.forEach((l,i)=>s+=lead(130+[56,44,34,24][i]+4,l[1],240,l[1],.3+i*.2)+tag(246,l[1]+5,l[0],.35+i*.2,'start'));
+ s+=A(knife(60,112,0),{s:[-30,0],d:1.2})+L(84,112,180,112,'cutl');s+=tag(130,190,'Skær ved det trin, der passer til røret',1.5);return s};
+const SYM={hot:['Hot','Varmt vand ind','sh'],cold:['Cold','Koldt vand ind','sc'],power:['Power','Strøm','sp'],dial:['Control Dial','Røret til Control Dial','sd'],mixed:['Mixed out','Blandet vand ud','sm'],audiob:['Audio','Audio (symbol med Bluetooth)','sa'],audio:['Audio','Audio','sa'],eth:['Ethernet / Wi-Fi','Ethernet eller Wi-Fi','se']};
+function symIcon(k,x,y,r){let s='';const cls=SYM[k][2];
+ if(k==='mixed')s+='<path class="sh" d="M'+(x-r*.71)+','+(y+r*.71)+' A'+r+','+r+' 0 0 1 '+(x+r*.71)+','+(y-r*.71)+'Z"/><path class="sc" d="M'+(x-r*.71)+','+(y+r*.71)+' A'+r+','+r+' 0 0 0 '+(x+r*.71)+','+(y-r*.71)+'Z"/>'+CI(x,y,r,'lno');
+ else if(k==='audiob'||k==='audio'||k==='eth'){s+=RC(x-r,y-r,2*r,2*r,'symbox')+CI(x,y,r*.8,'symd');if(k==='audiob')s+=CI(x-r*.55,y-r*.55,r*.32,'btc')+'<path class="bti" d="M'+R1(x-r*.62)+','+R1(y-r*.72)+'l'+R1(r*.16)+','+R1(r*.12)+'l-'+R1(r*.16)+','+R1(r*.12)+'"/>'}
+ else s+=CI(x,y,r,cls);
+ const ic={hot:'M-6,-6q3,3 0,6t0,6M0,-6q3,3 0,6t0,6M6,-6q3,3 0,6t0,6',cold:'M0,-8v16M-7,-4l14,8M-7,4l14,-8',power:'M2,-9L-5,1h5l-2,8l7,-10h-5z',dial:'',mixed:'',audiob:'M-2,-6v10a3,3 0 1 1 -2,-2M-2,-6l6,2',audio:'M-2,-6v10a3,3 0 1 1 -2,-2M-2,-6l6,2',eth:'M-7,-2a10,10 0 0 1 14,0M-4,1a6,6 0 0 1 8,0M0,5v.5'}[k];
+ if(k==='dial')s+=CI(x,y,r*.4,'inkf');
+ if(ic)s+='<path class="'+(k==='power'?'symi2':'symi')+'" transform="translate('+x+','+y+') scale('+(r/16)+')" d="'+ic+'"/>';
+ return s}
+SC.topEntry=function(c){let s='';const ks=Object.keys(SYM),sel=c.S.sym;
+ ks.forEach((k,i)=>{const x=50+(i%4)*100,y=i<4?70:170,on=k===sel;s+='<g class="tap'+(on?' son':'')+'" data-act="sym:'+k+'" role="button" tabindex="0" aria-label="'+SYM[k][0]+'">'+(on?CI(x,y,38,'selc'):'')+symIcon(k,x,y,26)+'<circle cx="'+x+'" cy="'+y+'" r="40" fill="transparent"/></g>'+T(x,y+(i<4?46:46),SYM[k][0],'tsm')});
+ s+=FD(T(200,270,SYM[sel][1],'tl'),.1);return s};
+SC.trim=function(){let s='';s+=RC(20,48,360,12,'mtlf');
+ s+=PA('M90,60L190,60L176,100L104,100Z','grom');s+=RC(110,20,24,200,'pex')+RC(146,20,24,200,'pex');
+ s+=PA('M210,60L280,60L270,96L220,96Z','grom');s+=RC(234,20,22,106,'cor3');
+ s+=dim(60,60,60,210,'150 mm',{d:.4,lo:-8,an:'end'});s+=FD(L(60,60,90,60,'dl')+L(60,210,176,210,'dl'),.4);
+ s+=A(knife(214,212,180),{s:[40,0],d:.9});
+ s+=dim(300,96,300,126,'min. 10 mm',{d:1.3,lo:6,an:'start'});s+=FD(L(270,96,300,96,'dl')+L(256,126,300,126,'dl'),1.3);
+ s+=tag(140,250,'PEX',1.5)+tag(245,160,'Tomrør',1.5);s+=tag(370,40,'Wall Box-top',.2,'end');return s};
+SC.power=function(){let s='';s+=RC(110,110,180,130,'mtlf',4)+T(200,180,'230V/16A','tlab');
+ s+=RC(186,96,28,14,'mtlf');
+ s+=A(RC(190,10,20,90,'cor3'),{s:[0,-40],d:.2})+A(RC(196,60,8,90,'cablef'),{s:[0,-60],d:.4});
+ s+=POP(CI(110,90,18,'warnc')+PA('M112,78L104,92h8l-4,12l12,-16h-8z','inkf'),1)+tag(200,272,'Kvalificeret elektriker',1.1);return s};
+function wbTop(){let s='';s+=RC(40,120,320,16,'mtlf')+L(40,136,360,136,'ln');[80,120,160].forEach(x=>s+=RC(x-9,40,18,80,'cor3'));return s}
+SC.wifi=function(){let s=wbTop();s+=CI(280,120,6,'inkf');s+=A(RC(276,10,8,100,'tool',4)+RC(273,104,14,12,'mtlf'),{s:[0,-50],d:.3})+arrow(310,40,310,90,{d:.4,w:6});return s};
+SC.ethOff=function(){let s=wbTop();s+=RC(262,92,36,44,'ghostf');s+='<g class="outup">'+RC(270,100,20,20,'mtlf')+L(280,70,280,100,'tooll')+'</g><g class="outdn">'+RC(262,140,36,10,'mtlf')+PA('M268,150h6v8h-6zM286,150h6v8h-6z','mtlf')+'</g>';s+=arrow(320,110,320,60,{d:.3,w:6})+arrow(330,150,330,200,{d:.5,w:6})+tag(200,240,'Antennebeslaget af',1);return s};
+SC.ethCoupling=function(){let s=wbTop();s+=A(RC(268,90,24,30,'mtlf',3)+RC(264,100,32,8,'mtlf'),{s:[0,-40],d:.2})+A(PA('M266,140h28l4,8l-4,8h-28l-4,-8z','mtlf'),{s:[0,40],d:.6});return s};
+SC.ethPipe=function(){let s=wbTop();s+=RC(268,90,24,30,'mtlf',3);s+=A(RC(271,10,18,84,'cor3'),{s:[0,-40],d:.3})+arrow(320,40,320,80,{d:.4,w:6});return s};
+SC.spkCut=function(){let s='';s+=wbFront();s+=PA('M150,46 C150,120 170,160 160,220','cable');
+ s+=dim(210,46,210,160,'min. 400 mm',{d:.4,lo:-12,an:'start'});s+=FD(L(160,160,210,160,'dl'),.4);
+ s+=A(knife(206,180,180),{s:[30,0],d:.9})+L(140,170,200,170,'cutl');return s};
+SC.spkStrip=function(){let s='';s+=RC(220,90,120,140,'mtlf',4)+RC(236,120,24,16,'inkf');
+ s+=A(PA('M40,128 L150,128','cable')+L(150,124,170,124,'cu')+L(150,132,170,132,'cu2')+RC(170,120,22,16,'acf'),{s:[-30,0],d:.2});
+ s+=arrow(200,170,230,140,{d:.9,w:5});return s};
+SC.stubSwap=function(){let s='';s+=RC(150,90,140,150,'mtlf',4);
+ s+='<g class="outaway">'+RC(286,140,40,10,'tool',4)+'</g>';
+ s+=A(PA('M380,40 C330,40 330,145 300,145','cablek')+RC(290,140,12,10,'acf'),{s:[40,0],d:1})+POP(CI(340,210,16,'okc')+PA('M332,210l6,6l10,-12','bm'),1.6);return s};
+SC.rodAnt=function(){let s=wbTop();s+=A(RC(282,4,8,104,'tool',4),{s:[0,-40],d:.3});s+=PA('M286,150 C286,220 220,220 200,260','cablek');s+=RC(278,108,16,12,'mtlf');return s};
+SC.amp=function(){let s='';s+=wbFront();s+=RC(150,80,100,10,'mtlf')+RC(150,214,100,10,'mtlf');
+ s+=A(RC(160,92,80,118,'mtlf',4)+RC(172,104,56,20,'dkf')+CI(200,180,8,'ln'),{s:[0,-40],d:.3});
+ s+='<g class="nutm">'+CI(200,230,7,'acf')+CI(200,230,3,'ln')+'</g>';s+=tag(260,236,'Møtrik',.4,'start')+tag(260,86,'Øverste beslag',.4,'start');return s};
+
+/* --- 9 Forbered til fliser --- */
+function boardsWall(anim){let s='';const pan=[[0,1100],[1100,1355],[1988,2233]];
+ pan.forEach((p,i)=>{const b=box(p[0],145,-150,p[1]-p[0],13,2450,'brd');s+=anim?A(b,{v:[0,500,0],d:.2+i*.25}):b});
+ const top=box(1355,145,1093,633,13,1207,'brd'),bot=box(1355,145,-150,633,13,350,'brd');s+=anim?A(bot,{v:[0,500,0],d:.95})+A(top,{v:[0,500,0],d:1.1}):bot+top;return s}
+SC.boards=function(){cam(.07,1100,300,950,200,150);let s='';
+ s+=poly([[-200,158,-150],[2300,158,-150],[2300,1100,-150],[-200,1100,-150]],'flr');
+ s+=studsAll(false);s+=wallBox(WBX,10,WBZ,{});s+=boardsWall(true);s+=drainUnit(190,158,0,{cover:true});
+ [[CX,159,2102],[CX,159,1450],[CX-150,159,1125]].forEach((p,i)=>{const a=P(p[0],p[1],p[2]);s+=POP(CI(a[0],a[1],3,'inkf'),1.6+i*.2)+ring(a[0],a[1],9,1.6+i*.2)});
+ const a=P(CX-150,159,1125);s+=tag(a[0]-40,a[1]-16,'max. Ø25',2.2);return s};
+SC.raise=function(){let s='';
+ s+=RC(20,256,360,30,'hatch');
+ s+=PA('M250,90 L370,90 L370,250 L262,250 L262,104 L250,104Z','mtlf');
+ s+=PA('M262,90 L200,90 L200,112','mtll')+PA('M262,96 L206,96 L206,112','thin');
+ s+='<g class="rise">'+RC(20,112,230,144,'scrf')+'</g>';
+ s+=FD(L(20,112,206,112,'xline'),1.6);
+ s+=lead(203,114,150,60,1.8)+tag(150,52,'Bunden af den bøjede kant',1.9);
+ s+=arrow(110,230,110,140,{d:.3,w:7})+tag(310,280,'Afløbsenhed',.2);return s};
+SC.slope=function(){let s='';s+=RC(20,240,360,40,'hatch');
+ s+=PA('M20,180 L320,210 L320,240 L20,240Z','scrf')+L(20,180,320,210,'lnb');
+ s+=RC(320,202,60,8,'mtlf')+PA('M330,210v26h40v-26','ln');
+ s+='<g class="roll2"><circle class="drop" cx="0" cy="0" r="6"/></g>';
+ s+=dim(40,160,300,186,'min. 2 %',{d:.4,lo:-16})+arrow(150,108,250,118,{d:.8,w:6})+tag(200,92,'Mod afløbsenheden',.9);return s};
+/* --- 10 Vandtætning --- */
+function finWall(){cam(.07,1100,300,950,200,150);let s='';
+ s+=poly([[-200,158,-150],[2300,158,-150],[2300,1100,-150],[-200,1100,-150]],'flr');
+ s+=box(-50,145,-150,2300,13,2450,'brd');
+ s+=poly([[WBX,159,WBZ],[WBX+WBW,159,WBZ],[WBX+WBW,159,WBZ+WBH],[WBX,159,WBZ+WBH]],'mtlu');
+ s+=poly([[WBX+55,160,WBZ+70],[WBX+WBW-55,160,WBZ+70],[WBX+WBW-55,160,WBZ+WBH-70],[WBX+55,160,WBZ+WBH-70]],'dkf');
+ s+=drainUnit(190,158,0,{cover:true});return s}
+SC.wpOverview=function(){let s=finWall();
+ const pts=[[CX,160,2102,'Hovedbruser',-16,-6,'end'],[CX,160,1450,'Control Dial',-16,-4,'end'],[CX-150,160,1125,'Omskifter',-16,8,'end'],[CX,250,0,'Afløbsflange',10,30,'start'],[WBX+WBW,160,WBZ+WBH,'Wall Box-flange',14,-10,'start']];
+ pts.forEach((p,i)=>{const a=P(p[0],p[1],p[2]);s+=ring(a[0],a[1],12,.3+i*.3)+POP(CI(a[0],a[1],3.5,'acf'),.3+i*.3)+tag(a[0]+p[4],a[1]+p[5],p[3],.5+i*.3,p[6])});return s};
+SC.coverOff=function(){cam(.3,580,250,0,200,150);let s='';s+=poly([[-100,145,-150],[1300,145,-150],[1300,900,-150],[-100,900,-150]],'flr');s+=drainUnit(190,240,0,{});
+ s+='<g class="peel">'+poly([[230,280,4],[930,280,4],[930,384,4],[230,384,4]],'cov')+'</g>';s+=arrow(330,40,370,10,{d:.3,w:6});return s};
+SC.rough=function(){cam(.3,580,250,0,200,150);let s='';s+=poly([[-100,145,-150],[1300,145,-150],[1300,900,-150],[-100,900,-150]],'flr');s+=drainUnit(190,240,0,{});
+ const a=P(260,300,8);s+='<g class="scrub" style="--sx:'+R1(a[0])+'px;--sy:'+R1(a[1])+'px">'+sander(0,0,30)+'</g>';
+ const b=P(800,300,8);s+=A(wipe(b[0],b[1],30),{s:[30,-20],d:2})+tag(200,270,'Ru → rengør med renseserviet',.4);return s};
+SC.degrease=function(){let s='';s+=RC(40,40,320,230,'brdf');s+=RC(130,70,140,170,'mtlf')+RC(146,86,108,138,'dkf');
+ s+='<g class="wipeg">'+wipe(0,0,0)+'</g>';s+=POP(PA('M84,226q-3,6 0,8q3,-2 0,-8','dropf'),1)+POP(PA('M96,240q-3,6 0,8q3,-2 0,-8','dropf'),1.2);return s};
+SC.glue=function(){let s='';s+=RC(40,40,320,230,'brdf');s+=RC(130,70,140,170,'mtlf')+RC(146,86,108,138,'dkf');
+ s+=DR('M138,78 L262,78 L262,232 L138,232 Z','glueb',.3);
+ s+='<g class="brushm">'+brush(0,0,40)+'</g>';s+=tag(200,262,'Kun på metalflangen',1.6);return s};
+SC.liquid=function(){let s=finWall();
+ const z1=[[150,159,-1],[1010,159,-1],[1010,159,250],[150,159,250]],z2=[[150,159,0],[1010,159,0],[1010,520,0],[150,520,0]],z3=[[WBX-150,159.5,WBZ-150],[WBX+WBW+150,159.5,WBZ-150],[WBX+WBW+150,159.5,WBZ+WBH+150],[WBX-150,159.5,WBZ+WBH+150]];
+ s+='<g class="fd" style="--d:.3s">'+poly(z2,'liq')+poly(z1,'liq')+'</g><g class="fd" style="--d:1s">'+poly(z3,'liq')+'</g>';
+ s+=poly([[WBX+55,160,WBZ+70],[WBX+WBW-55,160,WBZ+70],[WBX+WBW-55,160,WBZ+WBH-70],[WBX+55,160,WBZ+WBH-70]],'dkf')+drainUnit(190,158,0,{cover:true});
+ const r=P(1700,160,200);s+='<g class="rollm" style="--rx:'+R1(r[0])+'px;--ry:'+R1(r[1])+'px">'+roller(0,0,-60)+'</g>';return s};
+SC.membrane=function(){let s='';s+=RC(20,20,360,250,'brdf');
+ s+=A(PA('M70,40 H330 V250 H70Z M130,70 V220 H270 V70Z','memf'),{s:[0,-30],d:.2});
+ s+=RC(130,70,140,150,'mtlf')+RC(146,86,108,118,'dkf');
+ s+='<g class="sweep">'+trowel(0,0,0)+'</g>';
+ s+=badge(354,44,true,2.4)+tag(200,292,'Ingen blærer eller folder',2.4);return s};
+SC.pipeMem=function(){let s='';
+ const one=(cx,d,lab,two)=>{let g='';g+=RC(cx-56,100,112,112,'brdf');
+  const p=two?[[cx,138],[cx,174]]:[[cx,156]];
+  p.forEach(c=>{g+=A(CI(c[0],c[1],two?17:26,'memc'),{s:[0,-50],d:d})+CI(c[0],c[1],two?7:12,'pexc')});
+  g+=T(cx,240,lab,'tl');return g};
+ s+=one(70,.2,'Hovedbruser')+one(200,.6,'Control Dial')+one(330,1,'Omskifter',true);return s};
+/* --- 11 Fliser --- */
+SC.frame=function(){cam(.3,580,250,0,200,150);let s='';s+=poly([[-100,145,0],[1300,145,0],[1300,900,0],[-100,900,0]],'flr');s+=drainUnit(190,240,0,{});
+ s+=A(box(230,280,0,700,104,14,'mtl')+poly([[250,290,15],[910,290,15],[910,374,15],[250,374,15]],'mtlin'),{v:[0,0,260],d:.3});
+ for(let i=0;i<14;i++){s+=FD(pl([[280+i*45,295,15],[280+i*45,370,15]],'thin'),1.1)}return s};
+SC.trimBox=function(){let s='';s+=RC(20,30,200,240,'tilef');for(let y=30;y<270;y+=40)s+=L(20,y,220,y,'grid');for(let x=20;x<220;x+=50)s+=L(x,30,x,270,'grid');
+ s+=RC(60,60,120,180,'mtlf')+RC(72,72,96,156,'dkf');s+=DR('M60,60 H180 V240 H60Z','trimc',.3);
+ s+=bubble(300,90,56,RC(240,70,60,80,'tilef')+RC(300,70,8,80,'acf')+RC(308,70,60,80,'mtlf')+L(308,60,308,160,'cl'),.8)+badge(346,136,true,1.2);
+ s+=bubble(300,220,56,RC(240,200,60,80,'tilef')+RC(300,200,8,80,'acf')+RC(318,200,50,80,'mtlf')+L(318,190,318,290,'cl'),1)+badge(346,266,false,1.4);return s};
+SC.tiles=function(){let s='';const W=10,H=7;
+ for(let r=0;r<H;r++)for(let c=0;c<W;c++){s+='<rect class="tilef pop" style="--d:'+(.025*(r*W+c)+.1).toFixed(2)+'s" x="'+(20+c*36)+'" y="'+(14+r*36)+'" width="35" height="35"/>'}
+ s+=CI(130,104,7,'pexc')+CI(130,130,7,'pexc');s+=CI(130,117,22,'cutc');
+ s+=A(bit(220,117,180),{s:[40,0],d:2})+dim(108,276,152,276,'max. Ø30 mm',{d:2.3,lo:-16});s+=FD(L(108,139,108,276,'dl')+L(152,139,152,276,'dl'),2.3);
+ s+=CI(250,80,8,'dialf');return s};
+SC.grate=function(){let s='';
+ const pan=(ox,ok)=>{let g='';g+=RC(ox-70,120,70,60,'scrf')+RC(ox,124,70,8,'mtlf')+RC(ox+6,116,58,8,'grt');
+  g+=ok?RC(ox-70,110,68,10,'tilef'):RC(ox-70,110,100,10,'tilef');return g};
+ s+=bubble(105,150,90,pan(110,true),.1)+badge(170,230,true,.6);
+ s+=bubble(300,150,90,pan(305,false),.3)+badge(365,230,false,.8);
+ s+=tag(105,48,'Fri af risten',.4)+tag(300,48,'Overlapper risten',.6);return s};
+SC.doorTrim=function(){let s='';s+=RC(70,40,160,220,'mtlf')+DR('M76,46 H224 V254 H76Z','trimc',.2);
+ s+=bubble(300,90,56,RC(250,60,40,80,'trimf')+RC(296,60,40,80,'trimf')+dim(290,70,296,70,'3 mm',{d:0,lo:-12}),.8);
+ s+=G(hook(0,0,0),'translate(316,230)','fd')+dim(310,200,318,200,'2,5 mm',{d:1.4,lo:-12});return s};
+SC.doorTiles=function(){let s='';s+=RC(60,40,180,220,'tilef')+L(60,150,240,150,'grid');
+ s+=A(RC(90,64,120,80,'tilef')+RC(90,152,120,80,'tilef'),{s:[0,-30],d:.2});s+=RC(84,58,132,180,'trimc0');
+ s+=bubble(320,150,58,RC(290,90,14,120,'tilef')+RC(304,90,6,120,'gl')+RC(310,90,30,120,'mtlf')+RC(282,110,8,80,'tilef')+L(282,80,282,220,'xline'),.9)+tag(320,230,'Flugter med vægfliser',1.2);return s};
+SC.silicone=function(){cam(.25,700,250,0,200,150);let s='';s+=poly([[-100,145,0],[1500,145,0],[1500,900,0],[-100,900,0]],'flr');
+ s+=poly([[-100,145,0],[1500,145,0],[1500,145,800],[-100,145,800]],'tilew');s+=drainUnit(190,145,0,{cover:true});
+ s+=DR('M'+q(-100,146,1)+'L'+q(1500,146,1),'sil',.3)+DR('M'+q(180,145,2)+'L'+q(180,340,2)+'L'+q(980,340,2)+'L'+q(980,145,2),'sil',1.2);
+ const a=P(1500,150,2),b=P(-100,150,2);s+='<g class="gunm" style="--gx1:'+R1(a[0])+'px;--gy1:'+R1(a[1])+'px;--gx2:'+R1(b[0])+'px;--gy2:'+R1(b[1])+'px">'+gun(0,0,-150)+'</g>';return s};
+SC.rosette=function(){let s='';s+=RC(20,20,360,260,'tilef');for(let y=20;y<280;y+=52)s+=L(20,y,380,y,'grid');for(let x=20;x<380;x+=52)s+=L(x,20,x,280,'grid');
+ s+=L(20,250,380,250,'lnb');s+=CI(200,190,8,'pexc');
+ s+=A(CI(200,190,26,'mtlf')+CI(200,190,9,'dkf'),{s:[0,0],d:.3,c:'zoomin'})+dim(170,250,170,190,'min. 60 mm',{d:1,lo:-34});return s};
+SC.finish=function(c){let s=SC.overview(c);s+=POP(CI(340,50,24,'okc')+PA('M328,50l8,8l14,-16','bm'),2.6);return s};
+
+{
+const KEY='orbital-hatch-r3-guide-v1';
+const S={o:{audio:false,eth:false,se:false},done:{},chk:{},kit:{},inlet:'left',sym:'hot',last:''};
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){Object.assign(S.o,j.o||{});S.done=j.done||{};S.chk=j.chk||{};S.kit=j.kit||{};if(j.inlet)S.inlet=j.inlet;if(j.sym)S.sym=j.sym;S.last=j.last||''}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const I={
+menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+re:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>',
+info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17v.5"/></svg>',
+ruler:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 16 16 3l5 5L8 21Z"/><path d="m7 12 2 2m1-5 2 2m1-5 2 2"/></svg>',
+box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>',
+check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>',
+list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>',
+flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 21V4h13l-3 4.5 3 4.5H5"/></svg>',
+bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg>',
+prev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>',
+next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>'};
+const $=s=>document.querySelector(s);
+const fig=$('#fig'),body=$('#body'),drawer=$('#drawer');
+function vis(){return STEPS.filter(st=>!st.o||(st.o==='audio'&&S.o.audio)||(st.o==='eth'&&S.o.eth)||(st.o==='wifi'&&!S.o.eth))}
+let list=vis(),cur=0;
+const phase=id=>PHASES.find(p=>p.id===id);
+function renderFig(){const st=list[cur];UID=0;let inner='';
+ try{inner=SC[st.sc]?SC[st.sc]({o:S.o,S:S}):''}catch(e){console.error('scene',st.sc,e);inner=''}
+ fig.innerHTML='<svg viewBox="0 0 400 300" role="img" aria-label="Tegning: '+st.t.replace(/"/g,'')+'">'+inner+'</svg>'}
+function blk(cls,title,icon,inner){return '<section class="blk '+cls+'"><h3>'+icon+title+'</h3>'+inner+'</section>'}
+function optsHTML(){return '<div class="opts">'+
+ '<div class="opt"><div>Orbital Audio<small>Valgfrit tilkøb. Tilføjer 9 trin.</small></div><label class="sw"><input type="checkbox" data-opt="audio"'+(S.o.audio?' checked':'')+' aria-label="Orbital Audio"><i></i></label></div>'+
+ '<div class="opt"><div>Forbindelse<small>Ethernet tilføjer 3 trin i stedet for Wi-Fi-antennen.</small></div><div class="seg" role="group" aria-label="Forbindelse"><button data-net="wifi" aria-pressed="'+(!S.o.eth)+'">Wi-Fi</button><button data-net="eth" aria-pressed="'+S.o.eth+'">Ethernet</button></div></div>'+
+ '<div class="opt"><div>Installation i Sverige<small>Viser Säker Vatten-kravene åbne i hvert trin.</small></div><label class="sw"><input type="checkbox" data-opt="se"'+(S.o.se?' checked':'')+' aria-label="Installation i Sverige"><i></i></label></div></div>'}
+function kitHTML(){let h='';const grp=(k,t,arr)=>{h+='<h4>'+t+'</h4>';arr.forEach((it,i)=>{const id=k+i;h+='<label><input type="checkbox" data-kit="'+id+'"'+(S.kit[id]?' checked':'')+'><span>'+it[0]+'</span><em>'+it[1]+' stk.</em></label>'})};
+ grp('f','Fixture kit, gulv (s. 16)',KIT.floor);grp('w','Fixture kit, væg (s. 17)',KIT.wall);if(S.o.audio)grp('a','Audio-kit (s. 18)',KIT.audio);
+ h+='<h4>Leveres af kunden (s. 17, 28, 43, 55)</h4>';KIT.cust.forEach((t,i)=>{const id='c'+i;h+='<label><input type="checkbox" data-kit="'+id+'"'+(S.kit[id]?' checked':'')+'><span>'+t+'</span></label>'});
+ h+='<h4>Øvrige materialer nævnt i trinene</h4>';KIT.other.forEach((t,i)=>{if(!S.o.audio&&/Audio/.test(t))return;const id='o'+i;h+='<label><input type="checkbox" data-kit="'+id+'"'+(S.kit[id]?' checked':'')+'><span>'+t+'</span></label>'});
+ return '<div class="kit">'+h+'</div>'}
+function renderBody(){const st=list[cur],ph=phase(st.ph);let h='';
+ h+='<p class="meta">'+ph.t+' · manual s. '+st.pg+'</p>';
+ h+='<h1><span class="sn">'+(cur+1)+'</span><span>'+st.t+'</span></h1>';
+ h+='<p class="do">'+st.d+'</p>';
+ const ws=(st.w||[]).filter(w=>S.o.audio||!/Audio/.test(w[0]));
+ if(st.options){ws.forEach(w=>h+=blk('warn',w[0],I.warn,'<p style="margin:0">'+w[1]+'</p>'));h+=optsHTML()+'<button class="go" data-go="next">Start guiden '+I.next+'</button>'}
+ if(st.legend)h+='<ol class="legend">'+st.legend.map(l=>'<li><b>'+l[0]+'</b><span>'+l[1]+'</span></li>').join('')+'</ol>';
+ if(st.sc==='inlet'||st.sc==='grommet'){const n={bottom:'Bund',back:'Bag',left:'Venstre',right:'Højre'};h+='<div class="opt" style="margin-bottom:12px"><div>Valgt indløb</div><div class="seg" role="group" aria-label="Indløbshul">'+Object.keys(n).map(k=>'<button data-inlet="'+k+'" aria-pressed="'+(S.inlet===k)+'">'+n[k]+'</button>').join('')+'</div></div>'}
+ if(st.sc==='topEntry')h+=blk('meas','Symbolerne på s. 45',I.info,'<table class="symtab">'+Object.keys(SYM).map(k=>'<tr><td>'+SYM[k][0]+'</td><td>'+SYM[k][1]+'</td></tr>').join('')+'</table>');
+ if(st.parts)h+=blk('parts','Tjekliste',I.list,kitHTML());
+ if(st.m)h+=blk('meas','Mål',I.ruler,'<dl>'+st.m.map(m=>'<dt>'+m[0]+'</dt><dd>'+m[1]+'</dd>').join('')+'</dl>');
+ if(st.p)h+=blk('parts','Dele',I.box,st.p.map(p=>'<div class="row"><span>'+p[0]+'</span><span class="rsk">'+p[1]+'</span></div>').join(''));
+ if(st.c)h+=blk('chk','Tjek',I.check,st.c.map((c,i)=>{const id=st.id+'#'+i;return '<label><input type="checkbox" data-chk="'+id+'"'+(S.chk[id]?' checked':'')+'><span>'+c+'</span></label>'}).join(''));
+ if(!st.options)ws.forEach(w=>h+=blk('warn',w[0],I.warn,'<p style="margin:0">'+w[1]+'</p>'));
+ const tips=(st.b||[]).slice();if(st.audio&&S.o.audio)tips.push('<b>Audio:</b> '+st.audio);
+ if(tips.length)h+=blk('tip','Fif fra manualen',I.info,tips.length>1?'<ul>'+tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>':'<p style="margin:0">'+tips[0]+'</p>');
+ if(st.s)h+='<details class="blk se"'+(S.o.se?' open':'')+'><summary>'+I.flag+'Kun Sverige: Säker Vatten</summary><ul>'+st.s.map(t=>'<li>'+t+'</li>').join('')+'</ul></details>';
+ if(st.seList)h+='<details class="blk se"'+(S.o.se?' open':'')+'><summary>'+I.flag+'Kun Sverige: godkendte membraner (s. 5)</summary><p style="margin:6px 0">Vælg én, og hent producentens anvisning på <a href="https://cert.ri.se/sv/products/C900374">cert.ri.se/sv/products/C900374</a>. Brancheregler: <a href="https://www.sakervatten.se/branschreglerna">sakervatten.se/branschreglerna</a>.</p><ul>'+SE_MEM.map(t=>'<li>'+t+'</li>').join('')+'</ul></details>';
+ if(st.x)h+=blk('cl','Fif fra Claude, ikke fra manualen',I.bulb,st.x.length>1?'<ul>'+st.x.map(t=>'<li>'+t+'</li>').join('')+'</ul>':'<p style="margin:0">'+st.x[0]+'</p>');
+ body.innerHTML=h}
+function renderProg(){let h='';PHASES.forEach(p=>{const ids=list.filter(s=>s.ph===p.id);if(!ids.length)return;const first=list.indexOf(ids[0]),n=ids.length;let f=0;if(cur>=first+n)f=1;else if(cur>=first)f=(cur-first+1)/n;h+='<i style="--n:'+n+';--f:'+(f*100).toFixed(1)+'%"><b></b></i>'});$('#prog').innerHTML=h}
+function renderHead(){const st=list[cur];$('#hPhase').textContent=phase(st.ph).t;const d=list.filter(s=>S.done[s.id]).length;$('#hStep').textContent='Trin '+(cur+1)+' af '+list.length+' · '+d+' udført';
+ $('#prev').disabled=cur===0;$('#next').disabled=cur===list.length-1;const db=$('#doneBtn');db.setAttribute('aria-pressed',!!S.done[st.id]);db.innerHTML=I.check+'<span>'+(S.done[st.id]?'Udført':'Marker udført')+'</span>'}
+function renderDrawer(){let h='';PHASES.forEach(p=>{const ids=list.filter(s=>s.ph===p.id);if(!ids.length)return;const d=ids.filter(s=>S.done[s.id]).length;h+='<div class="dph"><span>'+p.t+'</span><span>'+d+'/'+ids.length+'</span></div>';
+ ids.forEach(s=>{const i=list.indexOf(s);h+='<button class="dli" data-to="'+i+'" aria-current="'+(i===cur)+'"><span class="n">'+(i+1)+'</span><span style="flex:1">'+s.t+'</span><span class="ck'+(S.done[s.id]?' on':'')+'">'+(S.done[s.id]?I.check:'')+'</span></button>'})});
+ $('#dopts').innerHTML=optsHTML();$('#dlist').innerHTML=h}
+function render(anim){renderFig();renderBody();renderHead();renderProg();if(!drawer.hidden)renderDrawer()}
+function setHash(){const id='trin-'+list[cur].id;if(location.hash!=='#'+id){try{history.replaceState(null,'','#'+id)}catch(e){location.hash=id}}}
+function go(i){const n=Math.max(0,Math.min(list.length-1,i));if(n===cur&&fig.innerHTML)return;cur=n;S.last=list[cur].id;save();render();setHash();window.scrollTo(0,0)}
+function relist(){const id=list[cur]&&list[cur].id;list=vis();let i=list.findIndex(s=>s.id===id);if(i<0)i=Math.min(cur,list.length-1);cur=i;render()}
+function fromHash(){const m=(location.hash||'').match(/^#trin-(.+)$/);if(!m)return -1;return list.findIndex(s=>s.id===m[1])}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-net],[data-inlet],[data-to],[data-act]');if(!t)return;
+ if(t.dataset.go==='next')go(cur+1);
+ else if(t.dataset.net){S.o.eth=t.dataset.net==='eth';save();relist()}
+ else if(t.dataset.inlet){S.inlet=t.dataset.inlet;save();render()}
+ else if(t.dataset.to!=null){drawer.hidden=true;go(+t.dataset.to)}
+ else if(t.dataset.act){const a=t.dataset.act.split(':');if(a[0]==='inlet')S.inlet=a[1];if(a[0]==='sym')S.sym=a[1];save();renderFig();renderBody()}});
+document.addEventListener('keydown',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('tap')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
+ if(!drawer.hidden&&e.key==='Escape'){drawer.hidden=true;return}
+ if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.opt){S.o[t.dataset.opt]=t.checked;save();relist()}
+ else if(t.dataset.chk){S.chk[t.dataset.chk]=t.checked;save()}
+ else if(t.dataset.kit){S.kit[t.dataset.kit]=t.checked;save()}});
+$('#prev').addEventListener('click',()=>go(cur-1));$('#next').addEventListener('click',()=>go(cur+1));
+$('#doneBtn').addEventListener('click',()=>{const id=list[cur].id;S.done[id]=!S.done[id];save();renderHead();renderProg()});
+$('#replay').addEventListener('click',renderFig);fig.addEventListener('dblclick',renderFig);
+$('#menuBtn').addEventListener('click',()=>{renderDrawer();drawer.hidden=false;const c=drawer.querySelector('[aria-current=true]');if(c)c.scrollIntoView({block:'center'})});
+$('#closeD').addEventListener('click',()=>{drawer.hidden=true});drawer.addEventListener('click',e=>{if(e.target===drawer)drawer.hidden=true});
+let tx=0,ty=0,tOk=false;const mainEl=$('main');
+mainEl.addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tOk=!e.target.closest('input,button,label,summary,a,.tap,.seg')},{passive:true});
+mainEl.addEventListener('touchend',e=>{if(!tOk)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){go(cur+(dx<0?1:-1))}},{passive:true});
+window.addEventListener('hashchange',()=>{const i=fromHash();if(i>-1&&i!==cur)go(i)});
+$('#menuBtn').innerHTML=I.menu;$('#replay').innerHTML=I.re;
+$('#prev').innerHTML=I.prev+'<span class="lbl">Forrige</span>';$('#next').innerHTML='<span class="lbl">Næste</span>'+I.next;
+let i0=fromHash();if(i0<0&&S.last)i0=list.findIndex(s=>s.id===S.last);cur=i0<0?0:i0;render();setHash();
+try{if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>JSON.parse(JSON.stringify(S)))}catch(e){}
+}
+
+</script>
+</body>
+</html>
