@@ -59,6 +59,7 @@ h1 .sn{flex:none;display:inline-grid;place-items:center;min-width:1.45em;height:
 .tip{background:var(--paper);border-color:transparent}
 .warn{background:var(--not);border-color:transparent}.warn h3{color:var(--no)}
 .se{background:var(--watl);border-color:transparent}.se summary{cursor:pointer;font-weight:700;font-size:15px;min-height:28px;display:flex;align-items:center;gap:8px}.se summary svg{width:18px;height:18px}
+.src{border-color:var(--wat)}.src h3{color:var(--wat)}.sl{display:inline-block;font-size:13px;color:var(--mut);text-decoration:underline;text-underline-offset:2px}
 .cl{border-style:dashed}.cl h3{color:var(--mut)}
 .chk label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;font-size:15px}
 .chk input,.kit input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--ok)}
@@ -240,8 +241,8 @@ svg text{font-family:Inter,system-ui,sans-serif}
 @keyframes peel{0%,20%{transform:none;opacity:1}}
 .scrub{transform:translate(var(--sx),var(--sy));animation:scrub .5s ease-in-out .2s 6 alternate both}
 @keyframes scrub{to{transform:translate(calc(var(--sx) + 140px),calc(var(--sy) + 80px))}}
-.wipeg{transform:translate(90px,120px);animation:wipeg 2.4s ease-in-out .2s both}
-@keyframes wipeg{0%{transform:translate(90px,70px)}25%{transform:translate(310px,70px)}50%{transform:translate(310px,240px)}75%{transform:translate(90px,240px)}100%{transform:translate(90px,120px)}}
+.wipeg{transform:translate(200px,155px);animation:wipeg 2.4s ease-in-out .2s both}
+@keyframes wipeg{0%{transform:translate(166px,104px)}25%{transform:translate(234px,104px)}50%{transform:translate(234px,206px)}75%{transform:translate(166px,206px)}100%{transform:translate(200px,155px)}}
 .brushm{animation:brushm 1s linear .3s both;transform:translate(138px,78px)}
 @keyframes brushm{0%{transform:translate(138px,78px)}25%{transform:translate(262px,78px)}50%{transform:translate(262px,232px)}75%{transform:translate(138px,232px)}100%{transform:translate(138px,78px)}}
 .rollm{transform:translate(var(--rx),var(--ry));animation:rollm .9s ease-in-out 1s 4 alternate both}
@@ -281,7 +282,15 @@ svg text{font-family:Inter,system-ui,sans-serif}
 <div class="dhead"><b>Alle trin</b><button class="ib" id="closeD">Luk</button></div>
 <div id="dopts"></div>
 <nav id="dlist"></nav>
-<p style="font-size:13px;color:var(--mut);margin-top:18px">Kilde: Orbital Systems, Fixture installation, Orbital Shower Hatch R3 (OS8733-E), 5-06-0045 DA, udgivet 2026-05-11. Fif mærket "Fif fra Claude" står ikke i manualen.</p>
+<div style="font-size:13px;color:var(--mut);margin-top:18px">
+<p style="margin:0 0 6px">Hovedkilde: Orbital Systems, Fixture installation, Orbital Shower Hatch R3 (OS8733-E), 5-06-0045 DA, udgivet 2026-05-11. Blokke mærket "Fra Orbitals andre kilder" kommer fra kilderne nedenfor. "Fif fra Claude" står ikke i Orbitals materiale.</p>
+<p style="margin:0 0 4px"><a href="https://support.orbital-systems.com/pdf/16932-Fixture_installation:_Hatch-pdf-da.pdf">Fixture installation, dansk PDF</a></p>
+<p style="margin:0 0 4px"><a href="https://support.orbital-systems.com/pdf/16932-Fixture_installation:_Hatch-pdf-en.pdf">Fixture installation, engelsk original</a></p>
+<p style="margin:0 0 4px"><a href="https://support.orbital-systems.com/pdf/16970-Technology_Installation:_Hatch-pdf-da.pdf">Technology installation, dansk PDF (næste del)</a></p>
+<p style="margin:0 0 4px"><a href="https://support.orbital-systems.com/pdf/7463-Safety_Guide-pdf-da.pdf">Safety Guide, dansk PDF</a></p>
+<p style="margin:0 0 4px"><a href="https://support.orbital-systems.com/en/19639-installation-requirements.html">Orbital support: installationskrav</a></p>
+<p style="margin:0"><a href="https://support.orbital-systems.com/en/18069-hatch.html">Orbital support: Hatch-planlægning</a></p>
+</div>
 </div>
 </div>
 <script>
@@ -302,25 +311,26 @@ const PHASES=[
 {id:'p11',t:'Fliser',pg:'60–63'},
 {id:'p12',t:'Færdig',pg:'64'}
 ];
+const SRC={sg:['Safety Guide (DA)','https://support.orbital-systems.com/pdf/7463-Safety_Guide-pdf-da.pdf'],req:['Orbital support: installationskrav','https://support.orbital-systems.com/en/19639-installation-requirements.html'],hatch:['Orbital support: Hatch-planlægning','https://support.orbital-systems.com/en/18069-hatch.html'],en:['Engelsk originalmanual','https://support.orbital-systems.com/pdf/16932-Fixture_installation:_Hatch-pdf-en.pdf'],tech:['Technology installation (DA)','https://support.orbital-systems.com/pdf/16970-Technology_Installation:_Hatch-pdf-da.pdf'],core:['Orbital support: Install Core','https://support.orbital-systems.com/installation/en/14877-install-orbital-shower-core.html'],opt:['Orbital support: installationsmuligheder','https://support.orbital-systems.com/installation/en/16963-orbital-shower-installation-options.html']};
 const SE1=['Afløbsrøret skal slutte i et vådzoneområde med fugtbarriere og gulvafløb, men må ikke slutte inde i bruserummet.','Lækindikatorens indvendige diameter skal være mindst 20 mm.','Udløbet må ikke placeres tættere end 60 mm fra gulvets eller den tilstødende vægs vandtætningslag.','Afløbsrøret skal installeres med fald fra elementkabinettet og ned mod gulvet.','Omløbet må ikke være deformt. Deformation kan give vandlækage.','Ledningen fra lækindikatoren skal renses, så utæt vand ikke forhindres i at løbe ud.'];
 const SE2=['Spildevandsledningen udlægges med fald i hele ledningens længde.','Ledningerne etableres under hensyn til de bevægelser, der kan forventes i anlægsperioden og under drift.','Fastgørelser monteres efter leverandørens installationsvejledning. En fastgørelse må højst sidde 200 mm fra gulvafløbet.','Rør, der skal indstøbes: fastgørelser efter leverandørens vejledning, alternativt ved alle forgreningsrør, muffer, bøjninger, aflejringer og på lige strækninger i et omfang, så rørets position ikke ændrer sig.'];
 const STEPS=[
 /* ---------- FØR DU STARTER ---------- */
-{id:'start',ph:'p0',sc:'overview',pg:'4, 7',t:'Vælg din installation',
+{id:'start',k:[['Den engelske version er originalen. Er du i tvivl om en formulering, så tjek den.','en']],ph:'p0',sc:'overview',pg:'4, 7',t:'Vælg din installation',
 d:'Guiden følger manualen <b>Fixture installation</b> for Orbital Shower Hatch R3 (OS8733-E): bruseområdet, rørføring, tilslutninger, vandtætning, fliser, Wall Box og afløb. Core, Control Dial, loftbruser og håndbrusersæt installeres bagefter efter <b>Technology installation manual</b>.',
 legend:[['1','Loftbruser'],['2','Control Dial'],['3','Håndbrusersæt (håndbruser, omskifter og holder)'],['4','Orbital Shower Core (RSK 835 91 20) og Wall Box (RSK 829 64 37), i eller uden for bruserområdet'],['5','Afløbsenhed (RSK 711 54 63) og udløbsenhed (RSK 711 99 33)']],
 b:['Manualen gælder alle bruservarianter, men viser kun Orbitals hoved- og håndbruservariant.'],
 w:[['Læs først','Læs Safety Guide, før installationen påbegyndes.']],options:true},
-{id:'krav',ph:'p0',sc:'reqs',pg:'9–10',t:'Tjek placeringskravene',
+{id:'krav',k:[['Rørføringen må ikke gå rundt om en dør.','hatch'],['Stolpedybde min. 90 mm i bruseområdet og min. 145 mm ved Core.','hatch'],['Core skal kunne nås ved service, med plads nok til teknikeren.','req'],['Max seks 45° bøjninger svarer til max tre 90° bøjninger i alt.','opt']],ph:'p0',sc:'reqs',pg:'9–10',t:'Tjek placeringskravene',
 d:'Core og Wall Box kan sidde på badeværelset (inden for eller uden for bruseområdet) eller i et tilstødende rum. Planlæg placeringen, før du bygger.',
 m:[['A','Toppen af Wall Box lavere end bunden af hovedbruseren'],['B','Wall Box min. 160 mm over færdig gulvhøjde'],['C','Rør Core → afløbsenhed: fald mod afløbsenheden, max 3000 mm (centrum til centrum)'],['D','Vægoverflade i alt max 15 mm (f.eks. 10 mm flise + 5 mm fliseklæb)']],
 c:['Bøjninger på afløbsrøret kun med 45°. En 90° bøjning laves af to 45°.','Max seks 45° bøjninger i alt, vandret og lodret.'],
 b:['Sidder Core direkte under omskifteren og håndbruseren: min. 140 mm fra toppen af døren til bunden af omlederen, så døren kan vippes åben.','Orbital anbefaler da at placere omlederen til højre for håndbruserholderen, så der er plads til tilslutningerne til Core.','Core R3 opfylder de svenske krav til tilbageløb efter SS-EN 1717 uden ekstra produkter, også når Core monteres inden for vandspejlets afstand til toilet eller bidet.']},
-{id:'spec',ph:'p0',sc:'spec',pg:'8',t:'Tjek el og vand',
+{id:'spec',k:[['Én fejlstrømsafbryder (RCD) pr. Core.','req'],['Apparatet skal forsynes gennem et HFI-relæ af klasse A.','sg'],['Der skal være en kontakt i den faste installation, der giver fuld afbrydelse (overspændingskategori III).','sg'],['Jordet apparat. Forbindelse til jordet strømkreds er obligatorisk.','sg'],['Strømmen skal være tilsluttet hele tiden, også når bruseren ikke bruges.','req'],['Core skal stå varmt: 15–35 °C i drift og aldrig under 4 °C i hvile.','req'],['Brug ikke bruseren, hvis den er frossen eller kan være det.','sg'],['Fast vandtilslutning. Brug ikke aftageligt vandrør eller slange.','sg'],['Krævet flow pr. indløb: 9 l/min ved 12 l/min, 8 ved 10, 6 ved 8 og 5 ved 6 l/min systemflow.','req']],ph:'p0',sc:'spec',pg:'8',t:'Tjek el og vand',
 d:'Forsyningen skal være klar, før væggen lukkes.',
 m:[['Sikringsgruppe','Én pr. bruser'],['Spænding','Enfaset 230 VAC, 50–60 Hz, 16 A'],['Fast ledning','Min. 2,5 mm² (16 A-kreds)'],['Net','Wi-Fi 2,4/5 GHz med kode, eller Ethernet'],['Vandtilslutning','Adskilt varm og kold, 2× hun G 1/2" drejemøtrik'],['Koldt vand','4–25 °C'],['Varmt vand','50–65 °C'],['Tryk','2–10 bar, max PN10'],['Indløb','9 l/min pr. indløb, varmt og koldt'],['Hårdhed','3–14 °dH (53–250 mg CaCO3/l)'],['Jern','< 0,3 mg/l']],
 b:['Lavere sikring giver lavere vandgennemstrømning: 10 A = 6 l/min, 13 A = 8 l/min, 16 A = 12 l/min.','Brusestrøm efter forsyningstryk: 2 bar = 7,5 l/min, 3 bar = 9,5 l/min, 4 bar = 11 l/min.']},
-{id:'genbrug',ph:'p0',sc:'recirc',pg:'13',t:'Planlæg for optimal genanvendelse',
+{id:'genbrug',k:[['Samme tre punkter står som krav på Orbitals supportside, sammen med max 10 mm fliser.','req']],ph:'p0',sc:'recirc',pg:'13',t:'Planlæg for optimal genanvendelse',
 d:'Bruseområdets udformning afgør, hvor godt vandet recirkuleres. Tre faktorer giver fuld effekt og størst vandbesparelse.',
 m:[['Gulvhældning','Anbefalet 20 mm/m mod afløbet'],['Gulvvarme','Så tæt på gulvarmaturet som muligt'],['Lukket brusezone','Vægge og døre helt ned til gulvet']],
 b:['Gulvvarme i bruseområdet reducerer afkølingen af vandet.','En lukket brusezone mindsker varmetabet betydeligt.']},
@@ -348,7 +358,7 @@ b:['Orbital anbefaler en ny indervæg i bruseområdet. Det giver bedre lyd og mi
 {id:'1-1',ph:'p1',sc:'frameBox',pg:'22',t:'Indram Wall Box',
 d:'Indram området, hvor Wall Box skal sidde. Sørg for, at Wall Box passer ind i væggen.',
 m:[['Lysning','588 mm'],['Stolpedybde','145 mm']]},
-{id:'1-2',ph:'p1',sc:'frameWall',pg:'23',t:'Byg væggen i bruseområdet',
+{id:'1-2',k:[['Stolpedybde min. 90 mm i bruseområdet og min. 145 mm ved Core.','hatch']],ph:'p1',sc:'frameWall',pg:'23',t:'Byg væggen i bruseområdet',
 d:'Opbyg vægkonstruktionen i bruseområdet.',
 b:['Sidder Wall Box ikke i bruseområdet, kan der bruges 95 mm stolper.']},
 {id:'1-3',ph:'p1',sc:'markX',pg:'24',t:'Afmærk gulvniveau X',
@@ -367,7 +377,7 @@ audio:'Bor ekstra huller til højttalerkablet.'},
 d:'Monter vægbeklædning som vist. Følg lokale regler.',
 m:[['Hul','Ø75 mm'],['Placering','Centreret i bruseområdet (Z = Z)'],['Højde','Centrum 30 mm under X']]},
 /* ---------- 2 MONTER AFLØB ---------- */
-{id:'2-1',ph:'p2',sc:'drainHook',pg:'27',t:'Sæt udløbsenheden på',
+{id:'2-1',k:[['Den medfølgende vandlås opfylder EN 1253-1 og passer til bygninger i alle højder.','hatch'],['Til bygninger med stueetage og op til 3 etager over kan en vandlås efter EN 1253-6 og EN 1253-7 bruges, f.eks. Unidrain 1417 eller 1415.','hatch']],ph:'p2',sc:'drainHook',pg:'27',t:'Sæt udløbsenheden på',
 d:'Sæt udløbsenheden på plads med de to kroge på undersiden af afløbet. Sæt vandlåsen i, og fold beskyttelsesdækslet tilbage over afløbsenheden.',
 p:[['Afløbsenhed','RSK 711 54 63'],['Udløbsenhed','RSK 711 99 33']],
 w:[['Pas på','VVS- og elarbejde skal udføres efter lokale regler af en autoriseret professionel.'],['Pas på','Fjern ikke beskyttelsesdækslet, før rammen er monteret i et senere trin.']]},
@@ -391,8 +401,8 @@ d:'Kontroller samlingerne for lækager.',
 s:['Lækagetest er påkrævet. Afløbet prøveskylles og inspiceres visuelt, så samlingen er tæt.','Lækagetesten skal dokumenteres.'],
 x:['Tag et foto af rørføringen med målebånd i billedet, før den bliver lukket inde.']},
 /* ---------- 3 LÆKAGEINDIKATION ---------- */
-{id:'3-1',ph:'p3',sc:'lkBend',pg:'31',t:'Skru afløbsbøjningen fast',
-d:'Manualen kalder det "afløbsrør": røret fra Wall Box til lækageudløbet (se s. 15, 20 og 63). Fastgør afløbsrørets bøjning med skruer på et passende sted mod vægstolpen.',
+{id:'3-1',k:[['Placér bøjningen, så røret falder hele vejen fra Wall Box ned til bøjningen. Det står i den engelske original, men ikke i den danske.','en']],ph:'p3',sc:'lkBend',pg:'31',t:'Skru afløbsbøjningen fast',
+d:'Manualen kalder det "afløbsrør". I den engelske original hedder det "drainage pipe": drænrøret fra Wall Box til lækageudløbet, ikke 50 mm-afløbsrøret. Fastgør bøjningen med skruer på et passende sted mod vægstolpen.',
 p:[['LK Afløbsbøjning V2 komplet','RSK 188 26 11']],
 m:[['Lækageindikator','Min. 60 mm fra gulv eller væg']],s:SE1},
 {id:'3-2',ph:'p3',sc:'lkPipe',pg:'31',t:'Sæt røret i bøjningen',
@@ -452,22 +462,22 @@ d:'Monter Wall Box i niveau med gipsvæggens forkant.',
 c:['Toppen af Wall Box er lavere end bunden af hovedbruseren.','Wall Box sidder min. 160 mm over færdig gulvhøjde.']},
 /* ---------- 8 RØR OG TILSLUTNINGER ---------- */
 {id:'8-1',ph:'p8',sc:'lkConnect',pg:'43',t:'Tilslut lækagerøret til Wall Box',
-d:'Tilslut afløbsrøret (røret til lækageindikation) til Wall Box.',
+d:'Tilslut drænrøret til lækageindikation til Wall Box. Det er "drainage pipe" i den engelske original.',
 p:[['LK Afløbsbøjning','RSK 188 26 11'],['Del vist på tegningen','RSK 188 07 62'],['PEX-slange med rør Ø25 mm (varmt og koldt)','leveres af kunden'],['Strømkabel med rør Ø16 mm','leveres af kunden'],['Forankringer','leveres af kunden']]},
 {id:'8-2',ph:'p8',sc:'cone50',pg:'44',t:'Tilpas keglen til 50 mm-røret',
 d:'Tilskær keglen efter rørets diameter (50 mm).'},
 {id:'8-3',ph:'p8',sc:'pipeIn',pg:'44',t:'Før afløbsrøret ind i Wall Box',
-d:'Før afløbsrøret (50 mm-røret fra afløbsenheden) ind i vægboksen.',m:[['Ind i boksen','Min. 10 mm, max. 20 mm']]},
+d:'Før afløbsrøret (50 mm-røret fra afløbsenheden, "drain pipe" i den engelske original) ind i vægboksen.',m:[['Ind i boksen','Min. 10 mm, max. 20 mm']]},
 {id:'8-4',ph:'p8',sc:'cones',pg:'45',t:'Tilpas keglerne til rørene',
 d:'Tilskær hver kegle efter diameteren på det rør, der skal igennem.',m:[['Trin på keglen','Ø32 · Ø25 · Ø16–20 · Ø12 mm']]},
-{id:'8-5',ph:'p8',sc:'topEntry',pg:'45',t:'Træk rørene ind i Wall Box',
+{id:'8-5',k:[['Brug fisketape til at trække kablerne gennem rørene.','tech']],ph:'p8',sc:'topEntry',pg:'45',t:'Træk rørene ind i Wall Box',
 d:'Træk rørene til den rigtige position i Wall Box. Hver indføring har sit symbol. Tryk på et symbol.',
 x:['Mærk rørene i begge ender, før du trækker dem.']},
 {id:'8-6',ph:'p8',sc:'trim',pg:'46',t:'Afkort tomrør og PEX-rør',
 d:'Afkort tomrørene og PEX-rørene inde i Wall Box.',
 m:[['PEX','150 mm målt fra Wall Box-toppen (tegning)'],['Tomrør','Min. 10 mm forbi keglen (tegning)']],
 b:['PEX-længden kan justeres efter den kobling, der bruges senere.']},
-{id:'8-7',ph:'p8',sc:'power',pg:'46, 8',t:'Sæt strømkablet i elboksen',
+{id:'8-7',k:[['Én fejlstrømsafbryder (RCD) pr. Core.','req'],['HFI-relæ af klasse A.','sg'],['Kontakt i den faste installation, der giver fuld afbrydelse (overspændingskategori III).','sg'],['Jordforbindelse er obligatorisk. Elarbejdet udføres af autoriseret elektriker.','sg'],['Strømmen skal være tilsluttet hele tiden.','req']],ph:'p8',sc:'power',pg:'46, 8',t:'Sæt strømkablet i elboksen',
 d:'Sæt strømkablet i elboksen i Wall Box.',
 m:[['Forsyning','230 VAC, 16 A, enfaset'],['Ledning','Min. 2,5 mm²'],['Gruppe','Én pr. bruser']],
 w:[['Advarsel','Elinstallationen skal udføres efter lokale regler af en kvalificeret elektriker.']],
@@ -497,7 +507,7 @@ w:[['Pas på (Audio)','Påfør konstruktionslim på Audio Fixture og på alle v�
 x:['Fotografér rør og stivere med målebånd, før pladerne lukker væggen.']},
 {id:'9-2',ph:'p9',sc:'raise',pg:'54',t:'Hæv gulvet',
 d:'Hæv gulvet efter lokale regler til samme niveau som bunden af den bøjede kant på afløbsenhedens fals.'},
-{id:'9-3',ph:'p9',sc:'slope',pg:'54, 13',t:'Lav fald mod afløbet',
+{id:'9-3',k:[['Sørg for, at den laveste del af faldet flugter med afløbsenhedens overflade. Det står i den engelske original, men ikke i den danske.','en']],ph:'p9',sc:'slope',pg:'54, 13',t:'Lav fald mod afløbet',
 d:'Lav fald mod afløbsenheden efter lokale regler.',m:[['Fald','Min. 2 % (anbefalet 20 mm/m)']]},
 /* ---------- 10 VANDTÆTNING ---------- */
 {id:'10-0',ph:'p10',sc:'wpOverview',pg:'55, 5',t:'Overblik: hvor der skal membran',
@@ -511,7 +521,7 @@ d:'Fjern beskyttelsesdækslet fra afløbsenheden.'},
 d:'Gør metaloverfladen på afløbsenheden og Wall Box ru, og rengør den med den medfølgende renseserviet.',
 b:['Alle flader skal være rene og fri for stoffer, der svækker vedhæftningen, f.eks. støv, syre og fedt.']},
 {id:'10-3',ph:'p10',sc:'degrease',pg:'57',t:'Affedt den fliserbare flade',
-d:'Rengør den fliserbare monteringsflade med et egnet affedtningsmiddel.'},
+d:'Rengør den fliserbare monteringsflade med et egnet affedtningsmiddel. På tegningen er det Wall Box-døren.'},
 {id:'10-4',ph:'p10',sc:'glue',pg:'57',t:'Påfør vandtætningslim',
 d:'Påfør vandtætningslim på metalflangerne på Wall Box og afløbsenheden.'},
 {id:'10-5',ph:'p10',sc:'liquid',pg:'58',t:'Påfør flydende membran',
@@ -526,10 +536,10 @@ d:'Påfør rørmembranerne efter producentens anvisning, så rørene ud af vægg
 d:'Monter fliserammesættet på afløbsenheden.',m:[['Flisetykkelse','Max. 10 mm på væg og gulv']]},
 {id:'11-2',ph:'p11',sc:'trimBox',pg:'60',t:'Sæt profil rundt om Wall Box',
 d:'Installer flisebeklædningen rundt om Wall Box. Juster den kant-til-kant med indersiden af Wall Box.'},
-{id:'11-3',ph:'p11',sc:'tiles',pg:'61',t:'Sæt fliser på væggen',
+{id:'11-3',k:[['PEX til håndbruseren afkortes først under Technology-installationen, 25 mm uden for fliseoverfladen. Lad dem stikke ud nu.','tech']],ph:'p11',sc:'tiles',pg:'61',t:'Sæt fliser på væggen',
 d:'Påfør fliser. Bor hullerne i fliserne med max. Ø30 mm.',m:[['Flisehuller','Max. Ø30 mm']],
 w:[['Pas på','Skær ikke PEX-slangerne. De skal stikke ud til de kommende trin.'],['Pas på','Brug ikke bor over 30 mm. Så dækker omskifteren ikke hullerne helt.']]},
-{id:'11-4',ph:'p11',sc:'grate',pg:'61',t:'Hold fliserne fri af risten',
+{id:'11-4',k:[['Gulvfliserne skal være mindst 8 mm tykke for at flugte med eller ligge over rammen. Det står i den engelske original, men ikke i den danske.','en']],ph:'p11',sc:'grate',pg:'61',t:'Hold fliserne fri af risten',m:[['Gulvfliser','Min. 8 mm (engelsk original), max. 10 mm']],
 d:'Fliserne må ikke overlappe risten, så den kan tages af.',b:['Gulvfliserne skal være i niveau med eller højere end rammen.']},
 {id:'11-5',ph:'p11',sc:'doorTrim',pg:'62',t:'Sæt profil på døren',
 d:'Monter flisebeklædningen på døren.',m:[['Mellemrum mellem profiler','3 mm (tegning)'],['Krogen','2,5 mm bred']],
@@ -541,7 +551,7 @@ d:'Påfør silikonefugemasse omkring gulvafløbet og i resten af badeværelset.'
 {id:'11-8',ph:'p11',sc:'rosette',pg:'63',t:'Monter udløbsskiven',
 d:'Monter udløbsskiven til lækageaftapning.'},
 /* ---------- FÆRDIG ---------- */
-{id:'done',ph:'p12',sc:'finish',pg:'64, 6',t:'Fixture installation er færdig',
+{id:'done',k:[['Core vejer ca. 25 kg. Pas på, at slanger og kabler ikke klemmes.','core'],['Skyl vandledningerne fri for snavs, før Core tilsluttes. Brug koblinger med løs møtrik.','tech']],ph:'p12',sc:'finish',pg:'64, 6',t:'Fixture installation er færdig',
 d:'Næste trin er Core, Control Dial, loftbruser og håndbruser (med omskifter og holder). Det står i <b>Technology installation manual</b>.',
 b:['Betjening af bruseren står i User Guide.','Garanti og service: orbital-systems.com/dk · support@orbital-systems.com']}
 ];
@@ -820,6 +830,7 @@ SC.lkRun=function(){cam(.12,1300,100,500,200,150);let s='';
  s+=FD(poly([[1400,145,200],[1988,145,200],[1988,145,1093],[1400,145,1093]],'ghost'),.1);
  s+=box(1145,70,80,70,60,70,'acc');
  s+=DR('M'+[[1180,90,150],[1180,90,180],[1300,90,195],[1450,90,200]].map(p=>q(p[0],p[1],p[2])).join('L'),'pipeT',.4);
+ const f1=P(1460,145,520),f2=P(1260,145,450);s+=arrow(f1[0],f1[1],f2[0],f2[1],{d:1.4,w:5});const fl=P(1360,145,700);s+=tag(fl[0],fl[1],'Fald mod bøjningen',1.5);
  return s};
 /* --- 4 Brusehoved og omskifter --- */
 function bay(k,cz){cam(k,950,100,cz,200,150);let s='';[360,755,1100,1355,1988].forEach(x=>s+=stud(x));s+=bracesAll();return s}
@@ -1026,7 +1037,7 @@ SC.rough=function(){cam(.3,580,250,0,200,150);let s='';s+=poly([[-100,145,-150],
  const a=P(260,300,8);s+='<g class="scrub" style="--sx:'+R1(a[0])+'px;--sy:'+R1(a[1])+'px">'+sander(0,0,30)+'</g>';
  const b=P(800,300,8);s+=A(wipe(b[0],b[1],30),{s:[30,-20],d:2})+tag(200,270,'Ru → rengør med renseserviet',.4);return s};
 SC.degrease=function(){let s='';s+=RC(40,40,320,230,'brdf');s+=RC(130,70,140,170,'mtlf')+RC(146,86,108,138,'dkf');
- s+='<g class="wipeg">'+wipe(0,0,0)+'</g>';s+=POP(PA('M84,226q-3,6 0,8q3,-2 0,-8','dropf'),1)+POP(PA('M96,240q-3,6 0,8q3,-2 0,-8','dropf'),1.2);return s};
+ s+='<g class="wipeg">'+wipe(0,0,0)+'</g>';s+=tag(200,262,'Wall Box-døren (den fliserbare flade)',.3);s+=POP(PA('M84,226q-3,6 0,8q3,-2 0,-8','dropf'),1)+POP(PA('M96,240q-3,6 0,8q3,-2 0,-8','dropf'),1.2);return s};
 SC.glue=function(){let s='';s+=RC(40,40,320,230,'brdf');s+=RC(130,70,140,170,'mtlf')+RC(146,86,108,138,'dkf');
  s+=DR('M138,78 L262,78 L262,232 L138,232 Z','glueb',.3);
  s+='<g class="brushm">'+brush(0,0,40)+'</g>';s+=tag(200,262,'Kun på metalflangen',1.6);return s};
@@ -1064,7 +1075,7 @@ SC.grate=function(){let s='';
   g+=ok?RC(ox-70,110,68,10,'tilef'):RC(ox-70,110,100,10,'tilef');return g};
  s+=bubble(105,150,90,pan(110,true),.1)+badge(170,230,true,.6);
  s+=bubble(300,150,90,pan(305,false),.3)+badge(365,230,false,.8);
- s+=tag(105,48,'Fri af risten',.4)+tag(300,48,'Overlapper risten',.6);return s};
+ s+=tag(105,48,'Fri af risten',.4)+tag(300,48,'Overlapper risten',.6)+tag(78,98,'Flise min. 8 mm',.9);return s};
 SC.doorTrim=function(){let s='';s+=RC(70,40,160,220,'mtlf')+DR('M76,46 H224 V254 H76Z','trimc',.2);
  s+=bubble(300,90,56,RC(250,60,40,80,'trimf')+RC(296,60,40,80,'trimf')+dim(290,70,296,70,'3 mm',{d:0,lo:-12}),.8);
  s+=G(hook(0,0,0),'translate(316,230)','fd')+dim(310,200,318,200,'2,5 mm',{d:1.4,lo:-12});return s};
@@ -1095,6 +1106,7 @@ box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
 check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>',
 list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>',
 flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 21V4h13l-3 4.5 3 4.5H5"/></svg>',
+book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19V5M8 7h7"/></svg>',
 bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg>',
 prev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>',
 next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>'};
@@ -1134,6 +1146,7 @@ function renderBody(){const st=list[cur],ph=phase(st.ph);let h='';
  if(tips.length)h+=blk('tip','Fif fra manualen',I.info,tips.length>1?'<ul>'+tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>':'<p style="margin:0">'+tips[0]+'</p>');
  if(st.s)h+='<details class="blk se"'+(S.o.se?' open':'')+'><summary>'+I.flag+'Kun Sverige: Säker Vatten</summary><ul>'+st.s.map(t=>'<li>'+t+'</li>').join('')+'</ul></details>';
  if(st.seList)h+='<details class="blk se"'+(S.o.se?' open':'')+'><summary>'+I.flag+'Kun Sverige: godkendte membraner (s. 5)</summary><p style="margin:6px 0">Vælg én, og hent producentens anvisning på <a href="https://cert.ri.se/sv/products/C900374">cert.ri.se/sv/products/C900374</a>. Brancheregler: <a href="https://www.sakervatten.se/branschreglerna">sakervatten.se/branschreglerna</a>.</p><ul>'+SE_MEM.map(t=>'<li>'+t+'</li>').join('')+'</ul></details>';
+ if(st.k)h+=blk('src','Fra Orbitals andre kilder',I.book,'<ul>'+st.k.map(k=>'<li>'+k[0]+' <a class="sl" href="'+SRC[k[1]][1]+'" target="_blank" rel="noopener">'+SRC[k[1]][0]+'</a></li>').join('')+'</ul>');
  if(st.x)h+=blk('cl','Fif fra Claude, ikke fra manualen',I.bulb,st.x.length>1?'<ul>'+st.x.map(t=>'<li>'+t+'</li>').join('')+'</ul>':'<p style="margin:0">'+st.x[0]+'</p>');
  body.innerHTML=h}
 function renderProg(){let h='';PHASES.forEach(p=>{const ids=list.filter(s=>s.ph===p.id);if(!ids.length)return;const first=list.indexOf(ids[0]),n=ids.length;let f=0;if(cur>=first+n)f=1;else if(cur>=first)f=(cur-first+1)/n;h+='<i style="--n:'+n+';--f:'+(f*100).toFixed(1)+'%"><b></b></i>'});$('#prog').innerHTML=h}
